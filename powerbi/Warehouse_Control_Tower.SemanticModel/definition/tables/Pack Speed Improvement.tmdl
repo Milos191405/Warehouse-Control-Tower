@@ -1,0 +1,14 @@
+table 'Pack Speed Improvement'
+	lineageTag: 09bc018c-a119-4bd7-ac19-f4247cf39c7c
+
+	column 'Pack Speed Improvement %'
+		dataType: double
+		formatString: 0%
+		lineageTag: 740bf501-e76d-486c-b17c-f01ba9f76f8a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Pack Speed Improvement' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.35, 0.05)
+

@@ -2,17 +2,17 @@
   "name": "Warehouse Control Tower Dark",
   "dataColors": [
     "#38BDF8",
-    "#3B82F6",
-    "#94A3B8",
     "#10B981",
     "#F59E0B",
     "#EF4444",
-    "#A78BFA",
-    "#2DD4BF"
+    "#818CF8",
+    "#2DD4BF",
+    "#FB7185",
+    "#94A3B8"
   ],
   "background": "#111317",
   "foreground": "#F8FAFC",
-  "tableAccent": "#FF000F",
+  "tableAccent": "#38BDF8",
   "good": "#10B981",
   "neutral": "#F59E0B",
   "bad": "#EF4444",
@@ -22,24 +22,24 @@
   "null": "#475569",
   "textClasses": {
     "callout": {
-      "fontSize": 28,
+      "fontSize": 36,
       "fontFace": "Segoe UI Semibold",
-      "color": "#F8FAFC"
+      "color": "#FFFFFF"
     },
     "title": {
-      "fontSize": 13,
+      "fontSize": 14,
       "fontFace": "Segoe UI Semibold",
       "color": "#F8FAFC"
     },
     "header": {
-      "fontSize": 11,
+      "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#CBD5E1"
+      "color": "#E2E8F0"
     },
     "label": {
-      "fontSize": 10,
+      "fontSize": 12,
       "fontFace": "Segoe UI",
-      "color": "#94A3B8"
+      "color": "#CBD5E1"
     }
   },
   "visualStyles": {
@@ -54,8 +54,8 @@
         "border": [
           {
             "show": true,
-            "color": { "solid": { "color": "#2A303B" } },
-            "radius": 8
+            "color": { "solid": { "color": "#262C36" } },
+            "radius": 10
           }
         ],
         "dropShadow": [
@@ -66,7 +66,66 @@
         "title": [
           {
             "fontColor": { "solid": { "color": "#F8FAFC" } },
-            "background": { "solid": { "color": "#1B1F26" } }
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": { "solid": { "color": "#94A3B8" } },
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": { "solid": { "color": "#94A3B8" } },
+            "gridlineShow": true,
+            "gridlineColor": { "solid": { "color": "#252B36" } },
+            "gridlineStyle": "dashed"
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": { "solid": { "color": "#CBD5E1" } },
+            "position": "Top"
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "fillCustom": [
+          {
+            "fillColor": { "solid": { "color": "#1B1F26" } },
+            "transparency": 0
+          }
+        ],
+        "outline": [
+          {
+            "show": true,
+            "lineColor": { "solid": { "color": "#262C36" } },
+            "transparency": 0
+          }
+        ],
+        "value": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontSize": 36,
+            "bold": true,
+            "labelDisplayUnits": 1
+          }
+        ],
+        "label": [
+          {
+            "color": { "solid": { "color": "#CBD5E1" } },
+            "fontColor": { "solid": { "color": "#CBD5E1" } },
+            "fontSize": 14,
+            "bold": false
           }
         ]
       }
@@ -88,9 +147,19 @@
     },
     "slicer": {
       "*": {
+        "data": [
+          {
+            "mode": "Dropdown"
+          }
+        ],
+        "header": [
+          {
+            "show": false
+          }
+        ],
         "items": [
           {
-            "fontColor": { "solid": { "color": "#E2E8F0" } },
+            "fontColor": { "solid": { "color": "#F8FAFC" } },
             "background": { "solid": { "color": "#111317" } }
           }
         ]

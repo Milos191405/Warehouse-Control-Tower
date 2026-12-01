@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Warehouse_Control_Tower"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4a53c15d-c374-42e8-9a30-e8700e058433"
+  }
+}

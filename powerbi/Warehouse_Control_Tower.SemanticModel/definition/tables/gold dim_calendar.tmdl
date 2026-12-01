@@ -1,0 +1,208 @@
+table 'gold dim_calendar'
+	lineageTag: 246ce076-4013-4f2a-ac10-adc8600190bb
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93a7eb26-f747-42eb-ada2-37c575632a3b
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: a2d8de34-677c-49eb-adb4-db80707a646d
+			defaultHierarchy: LocalDateTable_1cd13ec4-5514-4aca-88c7-ee617f0a245e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: fa314902-b324-4ef9-894a-69bda4551604
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 32bb9198-7a15-496e-a1a9-c9d88cd0f198
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 9429fe5c-eae9-4e8b-8225-7f23151911b8
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 9f5a5f15-f852-4471-93f5-2c641f854f00
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: 61e6227a-23b6-48b7-9c2f-e94162c7d42e
+		summarizeBy: none
+		sourceColumn: week
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 04fda658-019f-41cf-9b52-ab53f507c865
+		summarizeBy: none
+		sourceColumn: weekday_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday
+		dataType: string
+		lineageTag: f843d123-8cdf-42f7-b32f-4988f528248f
+		summarizeBy: none
+		sourceColumn: weekday
+		sortByColumn: weekday_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9feb8fdf-476d-41b4-8c68-5557d2492a90
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_public_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ca49070-e694-4f0a-9ea5-41cc56674545
+		summarizeBy: none
+		sourceColumn: is_public_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: e4e58c7b-a0ca-4814-9ab6-8d9f1c0e58c9
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_school_holiday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 140df5c3-075c-4ffd-927c-147bbe1b41e5
+		summarizeBy: none
+		sourceColumn: is_school_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_holiday_name
+		dataType: string
+		lineageTag: 52ec3cac-2b71-41ad-b9a1-0fdd2d6cf5a7
+		summarizeBy: none
+		sourceColumn: school_holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_school_free_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5ed70d17-3a46-4cb0-9aa6-f95776f76479
+		summarizeBy: none
+		sourceColumn: is_school_free_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_vacation_period
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69beda28-489a-4197-ac39-eefa7493f683
+		summarizeBy: none
+		sourceColumn: is_vacation_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: e66f74f4-4625-4d34-ace9-4e3dc5fc5ab6
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column demand_multiplier
+		dataType: double
+		lineageTag: 5d13c5b2-d85d-48a7-87b2-b98654e0f339
+		summarizeBy: sum
+		sourceColumn: demand_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column warehouse_capacity_multiplier
+		dataType: double
+		lineageTag: ef8a5fef-a771-439b-8b74-10c792206ba9
+		summarizeBy: sum
+		sourceColumn: warehouse_capacity_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_buffer_period
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3dc01216-985f-482e-b3c1-d1290c80379a
+		summarizeBy: none
+		sourceColumn: is_buffer_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start = DATE('gold dim_calendar'[year], 'gold dim_calendar'[month], 1)
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 325a6d46-0165-45d5-b6a3-a73746921728
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_short = FORMAT('gold dim_calendar'[date], "mmm")
+		dataType: string
+		lineageTag: 9b73dd7a-b9fe-4902-b7cd-7a32fc5250e4
+		summarizeBy: none
+		sortByColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_calendar' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "dim_calendar"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

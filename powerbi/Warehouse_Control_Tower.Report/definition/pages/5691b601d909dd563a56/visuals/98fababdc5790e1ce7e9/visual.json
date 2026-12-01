@@ -1,0 +1,503 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "98fababdc5790e1ce7e9",
+  "position": {
+    "x": 240,
+    "y": 314,
+    "z": 6,
+    "height": 632,
+    "width": 1124
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "device_id"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.device_id",
+              "nativeQueryRef": "device_id",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "inspection_status"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.inspection_status",
+              "nativeQueryRef": "inspection_status"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "device_type"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.device_type",
+              "nativeQueryRef": "device_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "hall_label"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.hall_label",
+              "nativeQueryRef": "hall_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "area_label"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.area_label",
+              "nativeQueryRef": "area_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "last_inspection_date"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.last_inspection_date",
+              "nativeQueryRef": "last_inspection_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "next_inspection_due"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.next_inspection_due",
+              "nativeQueryRef": "next_inspection_due"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "days_until_due"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.days_until_due",
+              "nativeQueryRef": "days_until_due"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "pressure_bar"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.pressure_bar",
+              "nativeQueryRef": "pressure_bar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "inspector_id"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.inspector_id",
+              "nativeQueryRef": "inspector_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold fact_fire_safety"
+                    }
+                  },
+                  "Property": "notes"
+                }
+              },
+              "queryRef": "gold fact_fire_safety.notes",
+              "nativeQueryRef": "notes"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold fact_fire_safety"
+                        }
+                      },
+                      "Property": "x_coord"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(gold fact_fire_safety.x_coord)",
+              "nativeQueryRef": "x_coord",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold fact_fire_safety"
+                        }
+                      },
+                      "Property": "y_coord"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(gold fact_fire_safety.y_coord)",
+              "nativeQueryRef": "y_coord"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopRight'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10B981'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold fact_fire_safety"
+                          }
+                        },
+                        "Property": "inspection_status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'COMPLIANT'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold fact_fire_safety"
+                          }
+                        },
+                        "Property": "inspection_status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'DUE_SOON'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EF4444'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "gold fact_fire_safety"
+                          }
+                        },
+                        "Property": "inspection_status"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'OVERDUE'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

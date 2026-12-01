@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5691b601d909dd563a56",
+  "displayName": "07 Fire Safety",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "25d13604d2042d480e5e",
+      "target": "c3975714d165b4acb37a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "98fababdc5790e1ce7e9",
+      "target": "c3975714d165b4acb37a",
+      "type": "DataFilter"
+    }
+  ]
+}

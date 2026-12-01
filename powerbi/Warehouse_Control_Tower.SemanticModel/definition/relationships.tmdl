@@ -1,0 +1,160 @@
+relationship a2d8de34-677c-49eb-adb4-db80707a646d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_calendar'.date
+	toColumn: LocalDateTable_1cd13ec4-5514-4aca-88c7-ee617f0a245e.Date
+
+relationship 54467f88-c881-4604-9328-8bd5fa4eea94
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_fire_safety'.installation_date
+	toColumn: LocalDateTable_e98838ff-537c-46c7-a473-8e481f26ddc7.Date
+
+relationship b4f6ce51-8993-43d2-8241-75c027dc8cd1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_fire_safety'.last_inspection_date
+	toColumn: LocalDateTable_10833ba8-222c-4f4e-ba3b-56c32e2c5a6c.Date
+
+relationship ffe219a7-7f5d-4cae-8aab-a9c8dae1f2fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_fire_safety'.next_inspection_due
+	toColumn: LocalDateTable_0e6d9293-ad67-4d06-845f-d145d7a7516c.Date
+
+relationship f5de8e3c-9065-4848-997a-5f167a500ea1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_inventory_snapshot'.snapshot_date
+	toColumn: LocalDateTable_fbb88de6-7366-45ed-b575-c812144671dc.Date
+
+relationship c4250bc1-e07b-40fd-9d6c-6ab9c389ee81
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_inventory_snapshot'.last_updated
+	toColumn: LocalDateTable_ef6b77cc-ab38-4522-95fe-e81e737f6b91.Date
+
+relationship 386307f3-347d-430e-93d7-eab2b33bd445
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_order_items'.order_date
+	toColumn: LocalDateTable_01b7506a-4860-4665-99a8-b0bd2534304f.Date
+
+relationship c25ae3ac-ab91-44b3-9576-df2377d09840
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.order_date
+	toColumn: LocalDateTable_204aee30-52b8-4562-9c6b-9d95ceb28fcc.Date
+
+relationship 05732c04-83a9-46d8-82aa-e27f7c74595f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.shipped_date
+	toColumn: LocalDateTable_b4a96cf0-593b-4357-857a-348ffbcd342a.Date
+
+relationship d0dd7146-55e5-4bce-81cb-f23910e78c1e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.delivered_date
+	toColumn: LocalDateTable_1f111e19-b137-408c-9c76-26fee316e30e.Date
+
+relationship bbbd523f-a553-4747-85e7-fb6be53b0dad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.order_datetime
+	toColumn: LocalDateTable_65304a8e-3919-4072-a5c7-ab59ae2579bc.Date
+
+relationship 811f6f92-0b4b-424f-bd2c-a3472ab4eb5b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.requested_delivery_datetime
+	toColumn: LocalDateTable_de389ac8-8234-497a-929d-317f5e6f36df.Date
+
+relationship f0087b68-0cb6-473a-8c26-60ace4e53cbe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.first_pick_at
+	toColumn: LocalDateTable_8b6ff1ed-daf9-49f0-9222-e7b574f74c83.Date
+
+relationship 9608f4c5-efd4-4482-b603-d5bb0aca5fce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.last_pick_at
+	toColumn: LocalDateTable_c755eaea-c582-4838-b67e-44b9d3dbe97c.Date
+
+relationship 416897b7-78ae-48b3-999d-ec4b57c52910
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.packing_started_at
+	toColumn: LocalDateTable_5d7ef747-4f91-4ecd-87a0-0bf2d0666120.Date
+
+relationship 1f8c5836-6f78-476b-81f9-416c0a8913e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.packing_completed_at
+	toColumn: LocalDateTable_4c8d5246-e261-4b84-a6de-6e1cb95b4312.Date
+
+relationship 05cbfc2e-a721-4189-8a6d-fa76d07da0a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.shipped_at
+	toColumn: LocalDateTable_52cd373e-0b23-4558-a758-33f63b1ee83f.Date
+
+relationship ec9a722c-cbd8-4919-97ae-e5bbbebbb808
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_orders_fulfillment'.delivered_at
+	toColumn: LocalDateTable_83648cc9-a0ca-4390-a39c-e53748bda26a.Date
+
+relationship 00d8ef76-ee40-41ba-a3a3-4d918ff4784d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_picking'.pick_date
+	toColumn: LocalDateTable_767f47d7-eb51-43fb-88eb-35c84a11ef7e.Date
+
+relationship 17a9def1-14a0-4123-9935-c3398a5c6770
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold fact_picking'.pick_datetime
+	toColumn: LocalDateTable_a9c46baa-bb13-4af5-b452-be8ae1fcf07a.Date
+
+relationship 5a6ff49e-e602-4af1-b0bd-1da1a956f28d
+	fromColumn: 'gold fact_inventory_snapshot'.location_id
+	toColumn: 'gold dim_locations'.location_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e12cffc0-93db-4e01-9dba-7d9a4afbb82f
+	fromColumn: 'gold fact_inventory_snapshot'.product_id
+	toColumn: 'gold dim_products'.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9f1e398c-bcbb-4087-96b2-a8dc59bd3f7a
+	fromColumn: 'gold fact_order_items'.product_id
+	toColumn: 'gold dim_products'.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 42b40d09-97fb-4141-8335-92e5efbb1593
+	fromColumn: 'gold fact_order_items'.order_id
+	toColumn: 'gold fact_orders_fulfillment'.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship a85fe6ca-2777-42f5-819c-95227e2453c6
+	fromColumn: 'gold fact_orders_fulfillment'.customer_id
+	toColumn: 'gold dim_customers'.customer_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e15b3a1a-c3b3-4eae-ae84-740e1059e6b8
+	fromColumn: 'gold fact_picking'.location_id
+	toColumn: 'gold dim_locations'.location_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9222f1ed-403a-4cbf-8a63-feb07464326e
+	fromColumn: 'gold fact_picking'.product_id
+	toColumn: 'gold dim_products'.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 36ddcf35-af5d-4fc4-8da5-6ca03869817a
+	fromColumn: 'gold fact_orders_fulfillment'.order_date
+	toColumn: 'gold dim_calendar'.date
+
+relationship ef782bbc-88e4-43f3-a715-a4fb87050532
+	isActive: false
+	fromColumn: 'gold fact_orders_fulfillment'.shipped_date
+	toColumn: 'gold dim_calendar'.date
+
+relationship 442e7dcf-ad4c-40dc-a3b4-dac96a00502d
+	isActive: false
+	fromColumn: 'gold fact_orders_fulfillment'.delivered_date
+	toColumn: 'gold dim_calendar'.date
+
+relationship b9fb068e-54bd-414a-af2f-0759262c5de1
+	fromColumn: 'gold fact_picking'.pick_date
+	toColumn: 'gold dim_calendar'.date
+

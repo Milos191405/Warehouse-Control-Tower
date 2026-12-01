@@ -32,5 +32,6 @@ data/bronze/*.csv
 
 data/processed/*.zip
 
-# Power BI UI mockups (local design references)
+# Power BI UI mockups & local cache/settings
 powerbi/mockups/
+**/.pbi/

@@ -1,0 +1,14 @@
+table 'Transit Reduction Hours'
+	lineageTag: 15dfa804-a141-4bbe-8d4f-29851fabb13c
+
+	column 'Transit Reduction Hours'
+		dataType: int64
+		formatString: 0
+		lineageTag: d767ee61-d6c5-4ea6-8f67-8564349c20cd
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Transit Reduction Hours' = calculated
+		mode: import
+		source = GENERATESERIES(0, 12, 2)
+

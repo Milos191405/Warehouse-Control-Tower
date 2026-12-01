@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold dim_calendar","gold dim_customers","gold dim_locations","gold dim_products","gold fact_fire_safety","gold fact_inventory_snapshot","gold fact_order_items","gold fact_orders_fulfillment","gold fact_picking","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'gold dim_calendar'
+ref table DateTableTemplate_5303eb65-692b-4e98-b00f-48ac80d2354d
+ref table LocalDateTable_1cd13ec4-5514-4aca-88c7-ee617f0a245e
+ref table 'gold dim_customers'
+ref table 'gold dim_locations'
+ref table 'gold dim_products'
+ref table 'gold fact_fire_safety'
+ref table LocalDateTable_e98838ff-537c-46c7-a473-8e481f26ddc7
+ref table LocalDateTable_10833ba8-222c-4f4e-ba3b-56c32e2c5a6c
+ref table LocalDateTable_0e6d9293-ad67-4d06-845f-d145d7a7516c
+ref table 'gold fact_inventory_snapshot'
+ref table LocalDateTable_fbb88de6-7366-45ed-b575-c812144671dc
+ref table LocalDateTable_ef6b77cc-ab38-4522-95fe-e81e737f6b91
+ref table 'gold fact_order_items'
+ref table LocalDateTable_01b7506a-4860-4665-99a8-b0bd2534304f
+ref table 'gold fact_orders_fulfillment'
+ref table LocalDateTable_204aee30-52b8-4562-9c6b-9d95ceb28fcc
+ref table LocalDateTable_b4a96cf0-593b-4357-857a-348ffbcd342a
+ref table LocalDateTable_1f111e19-b137-408c-9c76-26fee316e30e
+ref table LocalDateTable_65304a8e-3919-4072-a5c7-ab59ae2579bc
+ref table LocalDateTable_de389ac8-8234-497a-929d-317f5e6f36df
+ref table LocalDateTable_8b6ff1ed-daf9-49f0-9222-e7b574f74c83
+ref table LocalDateTable_c755eaea-c582-4838-b67e-44b9d3dbe97c
+ref table LocalDateTable_5d7ef747-4f91-4ecd-87a0-0bf2d0666120
+ref table LocalDateTable_4c8d5246-e261-4b84-a6de-6e1cb95b4312
+ref table LocalDateTable_52cd373e-0b23-4558-a758-33f63b1ee83f
+ref table LocalDateTable_83648cc9-a0ca-4390-a39c-e53748bda26a
+ref table 'gold fact_picking'
+ref table LocalDateTable_767f47d7-eb51-43fb-88eb-35c84a11ef7e
+ref table LocalDateTable_a9c46baa-bb13-4af5-b452-be8ae1fcf07a
+ref table _Measures
+ref table 'Pack Speed Improvement'
+ref table 'Transit Reduction Hours'
+
+ref cultureInfo en-US
+

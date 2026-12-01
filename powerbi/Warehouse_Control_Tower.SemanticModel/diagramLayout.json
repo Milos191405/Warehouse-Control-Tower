@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 40,
+            "y": 40
+          },
+          "nodeIndex": "gold dim_customers",
+          "nodeLineageTag": "de4f48a1-714e-428c-9fcb-6843cc0709b4",
+          "size": {
+            "height": 180,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 40
+          },
+          "nodeIndex": "gold dim_calendar",
+          "nodeLineageTag": "246ce076-4013-4f2a-ac10-adc8600190bb",
+          "size": {
+            "height": 280,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 640,
+            "y": 40
+          },
+          "nodeIndex": "gold dim_products",
+          "nodeLineageTag": "944b0340-4852-4932-a61f-e8d70b60342f",
+          "size": {
+            "height": 280,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 940,
+            "y": 40
+          },
+          "nodeIndex": "gold dim_locations",
+          "nodeLineageTag": "96543918-984c-46bd-ac90-1fe8d7752915",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 420
+          },
+          "nodeIndex": "gold fact_orders_fulfillment",
+          "nodeLineageTag": "f8133e97-453b-4ae2-8c53-7dc54b0a4376",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 420
+          },
+          "nodeIndex": "gold fact_order_items",
+          "nodeLineageTag": "1934b7c2-2c9b-4b92-9a54-e6f7e2a6c15b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 640,
+            "y": 420
+          },
+          "nodeIndex": "gold fact_picking",
+          "nodeLineageTag": "91b98a7f-5899-4c87-9ee9-40b93ec5d3c8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 940,
+            "y": 420
+          },
+          "nodeIndex": "gold fact_inventory_snapshot",
+          "nodeLineageTag": "8a3fa82b-5146-49ad-a51b-c17a33b186b6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1260,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "f211043f-a314-4cee-adbe-058e4243ce19",
+          "size": {
+            "height": 280,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1260,
+            "y": 380
+          },
+          "nodeIndex": "gold fact_fire_safety",
+          "nodeLineageTag": "e7e93e05-ecbe-4ca6-87c7-009884215df9",
+          "size": {
+            "height": 280,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1260,
+            "y": 700
+          },
+          "nodeIndex": "Pack Speed Improvement",
+          "nodeLineageTag": "09bc018c-a119-4bd7-ac19-f4247cf39c7c",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1260,
+            "y": 850
+          },
+          "nodeIndex": "Transit Reduction Hours",
+          "nodeLineageTag": "15dfa804-a141-4bbe-8d4f-29851fabb13c",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 75,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

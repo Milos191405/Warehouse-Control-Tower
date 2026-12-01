@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Warehouse_Control_Tower"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49ee101e-382a-41a2-af7c-9338aa89091c"
+  }
+}

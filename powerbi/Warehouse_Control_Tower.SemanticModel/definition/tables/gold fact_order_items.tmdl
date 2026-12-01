@@ -1,0 +1,145 @@
+table 'gold fact_order_items'
+	lineageTag: 1934b7c2-2c9b-4b92-9a54-e6f7e2a6c15b
+
+	column order_item_id
+		dataType: string
+		lineageTag: 923b75bb-dc7c-4290-ba32-2821b156f93d
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 2149999d-ffc4-46a3-9079-adda50ee7b3f
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 760f6eab-3c97-430d-80f7-ce53423177d3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8e3ef22-ceff-4429-805e-6364580a4373
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 386307f3-347d-430e-93d7-eab2b33bd445
+			defaultHierarchy: LocalDateTable_01b7506a-4860-4665-99a8-b0bd2534304f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: string
+		lineageTag: dfa202b4-c4d6-4ee8-b808-b4d17a513761
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 45569403-e296-4bec-96e0-a1e5067e8226
+		summarizeBy: sum
+		sourceColumn: line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 42f3551b-d5c3-4d1a-b3ed-ab16094ae3d0
+		summarizeBy: sum
+		sourceColumn: requested_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column picked_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e242ece4-1c5e-4f06-ae63-b7020abbf3a5
+		summarizeBy: sum
+		sourceColumn: picked_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column packed_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: ede413ac-179c-4d48-92ef-30d0996604a0
+		summarizeBy: sum
+		sourceColumn: packed_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fb894b8-ea0c-446c-8912-8bb3e90258e9
+		summarizeBy: sum
+		sourceColumn: shipped_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_weight_kg
+		dataType: double
+		lineageTag: dfce975f-5c52-4149-a6c0-a834dce7d653
+		summarizeBy: sum
+		sourceColumn: unit_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_weight_kg
+		dataType: double
+		lineageTag: 197ba982-a3ce-4b8a-a9f9-012e33a154cd
+		summarizeBy: sum
+		sourceColumn: total_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_status
+		dataType: string
+		lineageTag: 53a77ef2-6356-4d37-8a6c-c7481bae1474
+		summarizeBy: none
+		sourceColumn: item_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_fill_rate
+		dataType: double
+		lineageTag: 09d3eb24-0e30-48bb-b9c8-6a5f22dfd9e6
+		summarizeBy: sum
+		sourceColumn: line_fill_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold fact_order_items' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_order_items"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

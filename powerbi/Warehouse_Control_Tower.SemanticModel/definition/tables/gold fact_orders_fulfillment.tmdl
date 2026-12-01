@@ -1,0 +1,458 @@
+table 'gold fact_orders_fulfillment'
+	lineageTag: f8133e97-453b-4ae2-8c53-7dc54b0a4376
+
+	column order_id
+		dataType: string
+		lineageTag: 8f388415-dcbb-471f-bba4-0e5d2e0bf54a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 4b4384df-354b-451f-9b87-16fb225a8456
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: edc2d1c0-c945-44e2-afc8-cbec0ca3f0b9
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: c25ae3ac-ab91-44b3-9576-df2377d09840
+			defaultHierarchy: LocalDateTable_204aee30-52b8-4562-9c6b-9d95ceb28fcc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipped_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 39a3a8e5-4d20-45ce-9c56-4c3e8f505e59
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+		variation Variation
+			isDefault
+			relationship: 05732c04-83a9-46d8-82aa-e27f7c74595f
+			defaultHierarchy: LocalDateTable_b4a96cf0-593b-4357-857a-348ffbcd342a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cd129b7c-157f-418d-a310-e4c92395ef2e
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		variation Variation
+			isDefault
+			relationship: d0dd7146-55e5-4bce-81cb-f23910e78c1e
+			defaultHierarchy: LocalDateTable_1f111e19-b137-408c-9c76-26fee316e30e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7c11ba9f-af90-4e5d-980d-5ae7468e69ab
+		summarizeBy: none
+		sourceColumn: order_datetime
+
+		variation Variation
+			isDefault
+			relationship: bbbd523f-a553-4747-85e7-fb6be53b0dad
+			defaultHierarchy: LocalDateTable_65304a8e-3919-4072-a5c7-ab59ae2579bc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_delivery_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c320937-809b-4b0d-9ada-45a9a47d1b7d
+		summarizeBy: none
+		sourceColumn: requested_delivery_datetime
+
+		variation Variation
+			isDefault
+			relationship: 811f6f92-0b4b-424f-bd2c-a3472ab4eb5b
+			defaultHierarchy: LocalDateTable_de389ac8-8234-497a-929d-317f5e6f36df.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_pick_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50b3d202-8c38-4205-b4fa-46e3c367e492
+		summarizeBy: none
+		sourceColumn: first_pick_at
+
+		variation Variation
+			isDefault
+			relationship: f0087b68-0cb6-473a-8c26-60ace4e53cbe
+			defaultHierarchy: LocalDateTable_8b6ff1ed-daf9-49f0-9222-e7b574f74c83.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_pick_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bcad8b52-b360-432a-a650-df634a000aee
+		summarizeBy: none
+		sourceColumn: last_pick_at
+
+		variation Variation
+			isDefault
+			relationship: 9608f4c5-efd4-4482-b603-d5bb0aca5fce
+			defaultHierarchy: LocalDateTable_c755eaea-c582-4838-b67e-44b9d3dbe97c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 13c3740d-9053-4e58-bfcf-41393b7638ce
+		summarizeBy: none
+		sourceColumn: packing_started_at
+
+		variation Variation
+			isDefault
+			relationship: 416897b7-78ae-48b3-999d-ec4b57c52910
+			defaultHierarchy: LocalDateTable_5d7ef747-4f91-4ecd-87a0-0bf2d0666120.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_completed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5baed0de-deab-467c-b49e-81c3e87ec2b4
+		summarizeBy: none
+		sourceColumn: packing_completed_at
+
+		variation Variation
+			isDefault
+			relationship: 1f8c5836-6f78-476b-81f9-416c0a8913e5
+			defaultHierarchy: LocalDateTable_4c8d5246-e261-4b84-a6de-6e1cb95b4312.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d3c9e152-942b-433e-80f9-577d158c44dd
+		summarizeBy: none
+		sourceColumn: shipped_at
+
+		variation Variation
+			isDefault
+			relationship: 05cbfc2e-a721-4189-8a6d-fa76d07da0a4
+			defaultHierarchy: LocalDateTable_52cd373e-0b23-4558-a758-33f63b1ee83f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d8e70eda-dcb6-43f8-a067-7f41d0b30ab1
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		variation Variation
+			isDefault
+			relationship: ec9a722c-cbd8-4919-97ae-e5bbbebbb808
+			defaultHierarchy: LocalDateTable_83648cc9-a0ca-4390-a39c-e53748bda26a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_priority
+		dataType: string
+		lineageTag: dc8a4948-ab64-47fb-a1e1-94bf05c1e076
+		summarizeBy: none
+		sourceColumn: delivery_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 1aedd197-ce72-4ce0-acc4-2684e61afbb9
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_weight_class
+		dataType: string
+		lineageTag: 3c33c2a8-adbe-4ea4-8f05-eb57a2f65ee4
+		summarizeBy: none
+		sourceColumn: order_weight_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_type
+		dataType: string
+		lineageTag: 1ebb7475-34f4-4bf7-87d8-765ac0a38a0c
+		summarizeBy: none
+		sourceColumn: packing_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_area
+		dataType: string
+		lineageTag: 935253d0-7828-4cd0-bfc3-537de3efa984
+		summarizeBy: none
+		sourceColumn: packing_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_station
+		dataType: string
+		lineageTag: c35dfdf8-c9e9-4656-aa8d-c9584b6725a3
+		summarizeBy: none
+		sourceColumn: packing_station
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_method
+		dataType: string
+		lineageTag: 79414725-f948-46ef-af33-19377e317930
+		summarizeBy: none
+		sourceColumn: shipping_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_mode
+		dataType: string
+		lineageTag: aaa75372-24f0-4839-af23-4ea858960136
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier
+		dataType: string
+		lineageTag: bee64649-b9c3-43b4-bb87-93d592cfb8c1
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_type
+		dataType: string
+		lineageTag: 1df241f0-4285-4347-96de-bb29fffbab7d
+		summarizeBy: none
+		sourceColumn: carrier_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_country
+		dataType: string
+		lineageTag: 6c711401-f53c-43de-82f1-c9c76ef5c9b6
+		summarizeBy: none
+		sourceColumn: destination_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_region
+		dataType: string
+		lineageTag: a8be95c2-aed0-40f6-b737-45aad07625ba
+		summarizeBy: none
+		sourceColumn: destination_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		lineageTag: 45456dfb-c61e-4b3f-886c-f041978e1c5b
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 7991a2c0-ea63-4e85-8277-5bde4aaf0214
+		summarizeBy: sum
+		sourceColumn: total_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_weight_kg
+		dataType: double
+		lineageTag: 0dc391fc-7b42-4a83-98df-bb63bd58640f
+		summarizeBy: sum
+		sourceColumn: total_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pick_tasks_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 68be4054-50da-41ab-a15d-fd3b6bf1e942
+		summarizeBy: sum
+		sourceColumn: pick_tasks_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_picked_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: fef4279c-e1be-4eca-9a29-55dedaadbaef
+		summarizeBy: sum
+		sourceColumn: total_picked_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column container_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ed9d9a5a-8419-4bff-b2ed-fac8138a77ce
+		summarizeBy: sum
+		sourceColumn: container_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column workload_units
+		dataType: double
+		lineageTag: 91d42f57-8e0e-4aa7-92f7-fd98299f4395
+		summarizeBy: sum
+		sourceColumn: workload_units
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column station_capacity_factor
+		dataType: double
+		lineageTag: b95f717c-e1be-43e5-a5e7-08cc27c9e69f
+		summarizeBy: sum
+		sourceColumn: station_capacity_factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column packing_duration_minutes
+		dataType: double
+		lineageTag: 752cfd33-80fa-4031-a0dc-436a318b0834
+		summarizeBy: sum
+		sourceColumn: packing_duration_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipping_preparation_minutes
+		dataType: double
+		lineageTag: c84415fb-16fc-478b-b6e8-cf6f30a9b931
+		summarizeBy: sum
+		sourceColumn: shipping_preparation_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_hours
+		dataType: double
+		lineageTag: fcdb22f8-af6e-4ef6-8285-0500348a7f64
+		summarizeBy: sum
+		sourceColumn: transit_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fulfillment_hours
+		dataType: double
+		lineageTag: 67463a65-5f1f-4aef-89b9-761e5cc1ca66
+		summarizeBy: sum
+		sourceColumn: fulfillment_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_margin_hours
+		dataType: double
+		lineageTag: e9db1583-b49a-46bb-92dd-65dda9d95b14
+		summarizeBy: sum
+		sourceColumn: delivery_margin_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_time_delivery
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5fdefc3c-815e-48f4-aca5-713e5ee70424
+		summarizeBy: none
+		sourceColumn: on_time_delivery
+
+		annotation SummarizationSetBy = Automatic
+
+	column processing_hours = IF(ISBLANK('gold fact_orders_fulfillment'[order_datetime]) || ISBLANK('gold fact_orders_fulfillment'[packing_started_at]), BLANK(), MAX(0, DATEDIFF('gold fact_orders_fulfillment'[order_datetime], 'gold fact_orders_fulfillment'[packing_started_at], MINUTE) / 60.0))
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4bd363dd-c947-4549-84b4-d5359642702e
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_hours = IF(ISBLANK('gold fact_orders_fulfillment'[packing_duration_minutes]), BLANK(), 'gold fact_orders_fulfillment'[packing_duration_minutes] / 60.0)
+		dataType: double
+		formatString: 0.00
+		lineageTag: dea5824b-8b57-4097-9c64-c113c5c3e986
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_hours = IF(ISBLANK('gold fact_orders_fulfillment'[shipping_preparation_minutes]), BLANK(), 'gold fact_orders_fulfillment'[shipping_preparation_minutes] / 60.0)
+		dataType: double
+		formatString: 0.00
+		lineageTag: 91c5cc17-ad72-4e61-9b07-94fb4e1a3a27
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_hours = IF('gold fact_orders_fulfillment'[on_time_delivery] = FALSE() && NOT ISBLANK('gold fact_orders_fulfillment'[delivery_margin_hours]), MAX(0, -'gold fact_orders_fulfillment'[delivery_margin_hours]), 0)
+		dataType: double
+		formatString: 0.0
+		lineageTag: 558c7e22-97d7-43ee-b636-211367a5e961
+		summarizeBy: average
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_outcome = IF('gold fact_orders_fulfillment'[on_time_delivery] = TRUE(), "ON-TIME", "LATE")
+		dataType: string
+		lineageTag: 7e9b7a7a-8b4e-44fd-abff-3a8ecf76a951
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_orders_fulfillment' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_orders_fulfillment"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

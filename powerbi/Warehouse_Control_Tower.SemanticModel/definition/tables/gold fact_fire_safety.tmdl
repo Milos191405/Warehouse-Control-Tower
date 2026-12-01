@@ -1,0 +1,190 @@
+table 'gold fact_fire_safety'
+	lineageTag: e7e93e05-ecbe-4ca6-87c7-009884215df9
+
+	column device_id
+		dataType: string
+		lineageTag: 54e7e472-a89b-4929-9619-832c4a99cb29
+		summarizeBy: none
+		sourceColumn: device_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_type
+		dataType: string
+		lineageTag: 5863d971-734b-46f5-99cc-38c9c9faa1bf
+		summarizeBy: none
+		sourceColumn: device_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column hall_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f775971-748b-4406-9372-6d873eb1174a
+		summarizeBy: sum
+		sourceColumn: hall_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 148e5543-0a7b-4cca-a7da-e79f706dafda
+		summarizeBy: sum
+		sourceColumn: zone_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_label
+		dataType: string
+		lineageTag: 9eab020a-0c29-4e50-9aca-9dcc303decc8
+		summarizeBy: none
+		sourceColumn: area_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column x_coord
+		dataType: double
+		lineageTag: a3f91f21-720e-4e73-8186-24023b5b9f59
+		summarizeBy: sum
+		sourceColumn: x_coord
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column y_coord
+		dataType: double
+		lineageTag: 577f86b9-6909-45ee-a958-9492795b87a0
+		summarizeBy: sum
+		sourceColumn: y_coord
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column installation_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 43de80d7-feeb-4638-8bea-941d0a622b70
+		summarizeBy: none
+		sourceColumn: installation_date
+
+		variation Variation
+			isDefault
+			relationship: 54467f88-c881-4604-9328-8bd5fa4eea94
+			defaultHierarchy: LocalDateTable_e98838ff-537c-46c7-a473-8e481f26ddc7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column inspection_frequency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: d49de371-fc13-464a-90a4-c020a81e5b8b
+		summarizeBy: sum
+		sourceColumn: inspection_frequency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_inspection_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3d0f79e-ab21-4c11-a725-47038ac3e539
+		summarizeBy: none
+		sourceColumn: last_inspection_date
+
+		variation Variation
+			isDefault
+			relationship: b4f6ce51-8993-43d2-8241-75c027dc8cd1
+			defaultHierarchy: LocalDateTable_10833ba8-222c-4f4e-ba3b-56c32e2c5a6c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column next_inspection_due
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 6d580699-2230-4ede-b620-0e4d5336eafd
+		summarizeBy: none
+		sourceColumn: next_inspection_due
+
+		variation Variation
+			isDefault
+			relationship: ffe219a7-7f5d-4cae-8aab-a9c8dae1f2fb
+			defaultHierarchy: LocalDateTable_0e6d9293-ad67-4d06-845f-d145d7a7516c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_until_due
+		dataType: int64
+		formatString: 0
+		lineageTag: 758d4155-69b1-4214-bba3-87f845d4cb86
+		summarizeBy: sum
+		sourceColumn: days_until_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspection_status
+		dataType: string
+		lineageTag: b8b2184d-2107-4e7a-bc9a-7b900e9a4de0
+		summarizeBy: none
+		sourceColumn: inspection_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column inspector_id
+		dataType: string
+		lineageTag: e21f4323-9404-4805-af08-a6621a2483c6
+		summarizeBy: none
+		sourceColumn: inspector_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pressure_bar
+		dataType: double
+		lineageTag: ee0f9f63-4135-467e-a38a-f9032018cc36
+		summarizeBy: sum
+		sourceColumn: pressure_bar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column notes
+		dataType: string
+		lineageTag: b353502b-3caa-48d7-abd5-91323908cd74
+		summarizeBy: none
+		sourceColumn: notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column hall_label = "Hall " & 'gold fact_fire_safety'[hall_id]
+		dataType: string
+		lineageTag: a8337fd1-10f7-479c-aea4-56933a75d7ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_label = IF(ISBLANK('gold fact_fire_safety'[zone_nr]) || 'gold fact_fire_safety'[zone_nr] = 0, 'gold fact_fire_safety'[area_label], "Zone " & FORMAT('gold fact_fire_safety'[zone_nr], "00"))
+		dataType: string
+		lineageTag: 4b3d5b3c-d58e-4c08-a529-185767c5e470
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_fire_safety' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_fire_safety"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,169 @@
+table 'gold fact_picking'
+	lineageTag: 91b98a7f-5899-4c87-9ee9-40b93ec5d3c8
+
+	column picking_id
+		dataType: string
+		lineageTag: 1832200d-e6d3-4e01-978d-0258f910defd
+		summarizeBy: none
+		sourceColumn: picking_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: string
+		lineageTag: 6d8e4731-a09c-4e61-9a28-5627cb37b4c3
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 855a3a04-3446-44a9-b713-4fa6af07d28b
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 3487282a-6463-4282-ab5c-556c5dd8da25
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: string
+		lineageTag: 891d5f78-d46b-49ad-b524-588be58e7c77
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b3fae9d-e197-42c1-90ed-066281c32fa2
+		summarizeBy: none
+		sourceColumn: pick_date
+
+		variation Variation
+			isDefault
+			relationship: 00d8ef76-ee40-41ba-a3a3-4d918ff4784d
+			defaultHierarchy: LocalDateTable_767f47d7-eb51-43fb-88eb-35c84a11ef7e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column pick_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5521eb47-1149-475b-9e3c-78a0d8b9e4ff
+		summarizeBy: none
+		sourceColumn: pick_datetime
+
+		variation Variation
+			isDefault
+			relationship: 17a9def1-14a0-4123-9935-c3398a5c6770
+			defaultHierarchy: LocalDateTable_a9c46baa-bb13-4af5-b452-be8ae1fcf07a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column hall_id
+		dataType: string
+		lineageTag: e397a820-4f90-4fd6-8041-cae634b7c575
+		summarizeBy: none
+		sourceColumn: hall_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_nr
+		dataType: int64
+		formatString: 0
+		lineageTag: e0e6e621-127b-4a25-95e2-81b22f8f621d
+		summarizeBy: sum
+		sourceColumn: zone_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column picking_method
+		dataType: string
+		lineageTag: 4ab7fefd-4a3d-4506-a6bb-41c8584f61e2
+		summarizeBy: none
+		sourceColumn: picking_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_type
+		dataType: string
+		lineageTag: 260cce36-7ce0-44fa-98b4-b6440e0079b0
+		summarizeBy: none
+		sourceColumn: storage_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column picked_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0384d155-71f8-413d-b365-2c5c7624ce9b
+		summarizeBy: sum
+		sourceColumn: picked_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_scan
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 31fa2112-b2a8-4ae9-80f5-bc959cce1a82
+		summarizeBy: none
+		sourceColumn: location_scan
+
+		annotation SummarizationSetBy = Automatic
+
+	column container_scan
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8cf3b2d-9fa1-4bb4-ae30-e261327c9ebc
+		summarizeBy: none
+		sourceColumn: container_scan
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_scan_compliant
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1823ab7-6ada-4786-a9f8-89b906e93e9d
+		summarizeBy: none
+		sourceColumn: full_scan_compliant
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_status
+		dataType: string
+		lineageTag: ef89a477-97f6-44d8-8d05-3d2df305f953
+		summarizeBy: none
+		sourceColumn: pick_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_hour = HOUR('gold fact_picking'[pick_datetime])
+		dataType: int64
+		formatString: 0
+		lineageTag: b26d5696-de33-4a3b-97ef-6213ef88b2bf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_picking' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_picking"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,168 @@
+table 'gold dim_products'
+	lineageTag: 944b0340-4852-4932-a61f-e8d70b60342f
+
+	column product_id
+		dataType: string
+		lineageTag: ac7e8653-a168-4699-aafa-e18bb3d9f646
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column article_number
+		dataType: string
+		lineageTag: da929e7b-73e8-4da9-a784-d9a3a418cfdd
+		summarizeBy: none
+		sourceColumn: article_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column ean
+		dataType: string
+		lineageTag: 2e52c3fe-beb5-45e1-afb2-f0601557e490
+		summarizeBy: none
+		sourceColumn: ean
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: fe803630-a97b-4162-b511-fe4808d602af
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column short_description
+		dataType: string
+		lineageTag: 379f0687-f7c3-43fe-83e5-0f3f4b97f6e9
+		summarizeBy: none
+		sourceColumn: short_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_unit
+		dataType: string
+		lineageTag: e233378e-ce5a-4ef8-b482-c2133556371a
+		summarizeBy: none
+		sourceColumn: sales_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_unit
+		dataType: string
+		lineageTag: e6d2a02b-ee2e-4865-9e41-ee149d732b3c
+		summarizeBy: none
+		sourceColumn: base_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_order_quantity
+		dataType: double
+		lineageTag: 72e5d658-3d29-46d0-96ff-e102e3d7a443
+		summarizeBy: sum
+		sourceColumn: min_order_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column included_quantity
+		dataType: double
+		lineageTag: 35450e31-c774-4ea7-8e0c-cd9373014048
+		summarizeBy: sum
+		sourceColumn: included_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_weight_kg
+		dataType: double
+		lineageTag: df19c67c-4602-4e8a-888e-aa89db9630a8
+		summarizeBy: sum
+		sourceColumn: unit_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column width_m
+		dataType: double
+		lineageTag: a35110fc-1f1d-4226-a48a-13040c491f1c
+		summarizeBy: sum
+		sourceColumn: width_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column height_m
+		dataType: double
+		lineageTag: 5dd6ded3-ece4-4bf8-9eea-f71756757e6b
+		summarizeBy: sum
+		sourceColumn: height_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column length_m
+		dataType: double
+		lineageTag: a91c4db0-43cd-4202-a0d0-8509cb8cd07f
+		summarizeBy: sum
+		sourceColumn: length_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_volume_m3
+		dataType: double
+		lineageTag: 2621f0d6-af9b-4df3-a66b-2fe4a6eb7190
+		summarizeBy: sum
+		sourceColumn: unit_volume_m3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pack_qty_1
+		dataType: double
+		lineageTag: aa4ff1d8-ff2f-42e1-95a6-510cf2c5622f
+		summarizeBy: sum
+		sourceColumn: pack_qty_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pack_type_1
+		dataType: string
+		lineageTag: 13376181-e385-4350-a301-141645c23dbe
+		summarizeBy: none
+		sourceColumn: pack_type_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_gross_weight_1
+		dataType: double
+		lineageTag: d9174b6d-f478-4685-800b-c218c01acaba
+		summarizeBy: sum
+		sourceColumn: pack_gross_weight_1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold dim_products' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "dim_products"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

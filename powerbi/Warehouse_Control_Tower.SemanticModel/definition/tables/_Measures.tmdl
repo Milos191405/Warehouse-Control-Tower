@@ -1,0 +1,779 @@
+table _Measures
+	lineageTag: f211043f-a314-4cee-adbe-058e4243ce19
+
+	measure 'Total Orders' = COUNTROWS('gold fact_orders_fulfillment')
+		formatString: #,0
+		displayFolder: 01 Executive & SLA
+		lineageTag: 71e201d0-0472-43e8-9a5a-0aab574bbdc6
+
+	measure 'On-Time Orders' = CALCULATE(COUNTROWS('gold fact_orders_fulfillment'), 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+		formatString: #,0
+		displayFolder: 01 Executive & SLA
+		lineageTag: b8210549-7655-4a96-9438-b76af848803c
+
+	measure 'Late Orders' = CALCULATE(COUNTROWS('gold fact_orders_fulfillment'), 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE())
+		formatString: #,0
+		displayFolder: 01 Executive & SLA
+		lineageTag: 6765e687-5058-430c-8a11-1521cc8d3abe
+
+	measure 'On-Time Delivery %' = DIVIDE([On-Time Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 01 Executive & SLA
+		lineageTag: 4a052087-53c3-44fc-84ae-b3b0af97b2bc
+
+	measure 'Late Delivery %' = DIVIDE([Late Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 01 Executive & SLA
+		lineageTag: a84e5a97-6a13-49ea-9596-f98f7438f3c1
+
+	measure 'SLA Target %' = 0.94
+		formatString: 0.0%
+		displayFolder: 01 Executive & SLA
+		lineageTag: 321cbc77-15bb-43a6-b245-3159f713e100
+
+	measure 'OTD vs Target (pts)' = ([On-Time Delivery %] - [SLA Target %]) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 01 Executive & SLA
+		lineageTag: e4af3e0b-569f-4983-861c-4a98a3d33efc
+
+	measure 'Total Shipped Weight (t)' = DIVIDE(SUM('gold fact_orders_fulfillment'[total_weight_kg]), 1000, 0)
+		formatString: #,0.0
+		displayFolder: 01 Executive & SLA
+		lineageTag: 6a31ece0-1f33-40af-83ed-668700a17642
+
+	measure 'Avg Fulfillment Hours' = AVERAGE('gold fact_orders_fulfillment'[fulfillment_hours])
+		formatString: 0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: 98ab5caf-2903-4497-a9df-e4ae4e4e6ca6
+
+	measure 'Avg Waiting to Pick (h)' = AVERAGEX('gold fact_orders_fulfillment', DATEDIFF('gold fact_orders_fulfillment'[order_datetime], 'gold fact_orders_fulfillment'[first_pick_at], MINUTE) / 60.0)
+		formatString: 0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: f6fc5f09-10aa-4e6f-a013-969accae0376
+
+	measure 'Avg Packing Duration (min)' = AVERAGE('gold fact_orders_fulfillment'[packing_duration_minutes])
+		formatString: 0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: 21218387-395a-45e7-a5f2-9b9a37c2f1bb
+
+	measure 'Avg Ship Prep (min)' = AVERAGE('gold fact_orders_fulfillment'[shipping_preparation_minutes])
+		formatString: 0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: a8c4fe49-485a-4119-a82f-c37c910582bd
+
+	measure 'Avg Transit Hours' = AVERAGE('gold fact_orders_fulfillment'[transit_hours])
+		formatString: 0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: 20c9f073-89b8-4e1a-bf25-b980d0bb22cc
+
+	measure 'Avg Delivery Margin (h)' = AVERAGE('gold fact_orders_fulfillment'[delivery_margin_hours])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 02 Lead Time & Bottlenecks
+		lineageTag: 3d829d84-b93c-4f02-97dd-3eb03b83e660
+
+	measure 'Total Pick Tasks' = COUNTROWS('gold fact_picking')
+		formatString: #,0
+		displayFolder: 03 Picking & Floor
+		lineageTag: 4a77dc48-ca88-48cd-b77c-879f925b5d24
+
+	measure 'Total Picked Qty' = SUM('gold fact_picking'[picked_quantity])
+		formatString: #,0
+		displayFolder: 03 Picking & Floor
+		lineageTag: a2bf0646-fd88-47af-8b8e-ce8230e0e5e7
+
+	measure 'Full Scan Compliance %' = DIVIDE(CALCULATE(COUNTROWS('gold fact_picking'), 'gold fact_picking'[full_scan_compliant] = TRUE()), [Total Pick Tasks], 0)
+		formatString: 0.0%
+		displayFolder: 03 Picking & Floor
+		lineageTag: 68989f2f-1275-48db-8d02-bf9e114c74ab
+
+	measure 'Total Storage Locations' = COUNTROWS('gold dim_locations')
+		formatString: #,0
+		displayFolder: 03 Picking & Floor
+		lineageTag: 8715cb61-abb8-4262-b166-9812412c04fd
+
+	measure 'Occupied Locations' = DISTINCTCOUNT('gold fact_inventory_snapshot'[location_id])
+		formatString: #,0
+		displayFolder: 03 Picking & Floor
+		lineageTag: 0e3fef1f-0a44-44ab-b731-0e9e168418fb
+
+	measure 'Location Occupancy %' = DIVIDE([Occupied Locations], [Total Storage Locations], 0)
+		formatString: 0.0%
+		displayFolder: 03 Picking & Floor
+		lineageTag: 21c45919-432b-4f14-97f7-66d78d2ca7d1
+
+	measure 'Small Package Orders' = CALCULATE([Total Orders], 'gold fact_orders_fulfillment'[packing_type] = "SMALL_PACKAGE")
+		formatString: #,0
+		displayFolder: 04 Packing & Shipping
+		lineageTag: d6f7f8aa-3f76-466c-b649-997c90630444
+
+	measure 'Large Package Orders' = CALCULATE([Total Orders], 'gold fact_orders_fulfillment'[packing_type] = "LARGE_PACKAGE")
+		formatString: #,0
+		displayFolder: 04 Packing & Shipping
+		lineageTag: 904a656d-41f7-4077-9a9c-dac32439d725
+
+	measure 'Pallet Shipment Orders' = CALCULATE([Total Orders], 'gold fact_orders_fulfillment'[packing_type] = "PALLET_SHIPMENT")
+		formatString: #,0
+		displayFolder: 04 Packing & Shipping
+		lineageTag: 30f5487e-f325-48ff-bf96-d3a9674f5f59
+
+	measure 'Small Package Share %' = DIVIDE([Small Package Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 04 Packing & Shipping
+		lineageTag: 5b2ed26a-976b-44bd-9076-a366ce7dda96
+
+	measure 'Total Workload Units' = SUM('gold fact_orders_fulfillment'[workload_units])
+		formatString: #,0
+		displayFolder: 04 Packing & Shipping
+		lineageTag: fcc9ae82-f117-4788-bdb8-85cb50fdbfbc
+
+	measure 'Total Stock Qty' = SUM('gold fact_inventory_snapshot'[quantity])
+		formatString: #,0
+		displayFolder: 05 Inventory & Products
+		lineageTag: 97a15135-9ab5-4978-9258-5dd681207e8a
+
+	measure 'Active SKUs in Stock' = DISTINCTCOUNT('gold fact_inventory_snapshot'[product_id])
+		formatString: #,0
+		displayFolder: 05 Inventory & Products
+		lineageTag: 1a24cdcd-4d81-4f6a-aa74-ed4ac4ea3536
+
+	measure 'Total Requested Qty' = SUM('gold fact_order_items'[requested_quantity])
+		formatString: #,0
+		displayFolder: 05 Inventory & Products
+		lineageTag: 572bbac6-7461-4ff8-845b-ce301fa49d85
+
+	measure 'Total Shipped Qty' = SUM('gold fact_order_items'[shipped_quantity])
+		formatString: #,0
+		displayFolder: 05 Inventory & Products
+		lineageTag: 520a485f-b6ad-4ed6-9fe8-194ed950245a
+
+	measure 'Avg Line Fill Rate %' = AVERAGE('gold fact_order_items'[line_fill_rate])
+		formatString: 0.0%
+		displayFolder: 05 Inventory & Products
+		lineageTag: 8b559e18-8cbe-4fdb-8bad-3c6a687542f4
+
+	measure 'Single-Piece Line Share %' = DIVIDE(CALCULATE(COUNTROWS('gold fact_order_items'), 'gold fact_order_items'[requested_quantity] = 1), COUNTROWS('gold fact_order_items'), 0)
+		formatString: 0.0%
+		displayFolder: 05 Inventory & Products
+		lineageTag: 04b9ca8b-3533-4e13-a481-37090c2d39d0
+
+	measure 'Total Fire Devices' = COUNTROWS('gold fact_fire_safety')
+		formatString: #,0
+		displayFolder: 06 Fire Safety
+		lineageTag: 11c40c41-efdb-489d-8da5-ba2ba7ca97f4
+
+	measure 'Fire Compliant Devices' = COALESCE(CALCULATE(COUNTROWS('gold fact_fire_safety'), 'gold fact_fire_safety'[inspection_status] = "COMPLIANT"), 0)
+		formatString: #,0
+		displayFolder: 06 Fire Safety
+		lineageTag: b1cebb07-d34f-4c7b-adf2-9b515af4ebd6
+
+	measure 'Fire Due Soon Devices' = COALESCE(CALCULATE(COUNTROWS('gold fact_fire_safety'), 'gold fact_fire_safety'[inspection_status] = "DUE_SOON"), 0)
+		formatString: #,0
+		displayFolder: 06 Fire Safety
+		lineageTag: 2d9e739e-a102-42ea-96bf-cfa43eb1738a
+
+	measure 'Fire Overdue Devices' = COALESCE(CALCULATE(COUNTROWS('gold fact_fire_safety'), 'gold fact_fire_safety'[inspection_status] = "OVERDUE"), 0)
+		formatString: #,0
+		displayFolder: 06 Fire Safety
+		lineageTag: 72e37e17-5e91-4201-94bc-1d8e24ef2efc
+
+	measure 'Fire Safety Compliance %' = DIVIDE([Fire Compliant Devices], COALESCE([Total Fire Devices], 0), 0)
+		formatString: 0.0%
+		displayFolder: 06 Fire Safety
+		lineageTag: ff2e98fc-d0fd-4202-94b7-ea22e6013181
+
+	measure 'Pack Speed Gain %' = SELECTEDVALUE('Pack Speed Improvement'[Pack Speed Improvement %], 0)
+		formatString: 0%
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: b130aca9-508e-40cf-bad1-3e783a5e3638
+
+	measure 'Transit Reduction (h)' = SELECTEDVALUE('Transit Reduction Hours'[Transit Reduction Hours], 0)
+		formatString: 0
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: b33ef7a8-6f18-4197-ba4f-aa93e2898288
+
+	measure 'Estimated Pack Hours Saved' = SUM('gold fact_orders_fulfillment'[packing_duration_minutes]) * [Pack Speed Gain %] / 60.0
+		formatString: #,0.0
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: 352417f5-a20c-48e6-bb5d-479c1040daa9
+
+	measure 'Simulated On-Time Orders' =
+			VAR PackGain = [Pack Speed Gain %]
+			VAR TransitGain = [Transit Reduction (h)]
+			RETURN
+			IF(
+				PackGain = 0 && TransitGain = 0,
+				[On-Time Orders],
+				SUMX(
+					'gold fact_orders_fulfillment',
+					VAR SavedHours = ('gold fact_orders_fulfillment'[packing_duration_minutes] * PackGain / 60.0) + TransitGain
+					RETURN IF('gold fact_orders_fulfillment'[on_time_delivery] = TRUE() || 'gold fact_orders_fulfillment'[delivery_margin_hours] + SavedHours >= 0, 1, 0)
+				)
+			)
+		formatString: #,0
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: 35ab0b94-a66d-45c2-ab77-88efd074c65a
+
+	measure 'Simulated OTD %' = DIVIDE([Simulated On-Time Orders], [Total Orders], 0)
+		formatString: 0.0%
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: 2d0eec0c-8808-4ff3-8eb0-48f1398bb2b4
+
+	measure 'Additional On-Time Orders' = [Simulated On-Time Orders] - [On-Time Orders]
+		formatString: +#,0;-#,0;0
+		displayFolder: 07 Efficiency Simulator
+		lineageTag: ad63140a-5312-4758-91c7-f6ce61747af3
+
+	measure 'Operational Status Banner' =
+			VAR otd = [On-Time Delivery %]
+			VAR diff = (otd - [SLA Target %]) * 100
+			VAR yrs = FILTER(VALUES('gold dim_calendar'[year]), NOT ISBLANK('gold dim_calendar'[year]) && 'gold dim_calendar'[year] <= 2026)
+			VAR yrCnt = COUNTROWS(yrs)
+			VAR yrTxt = IF(yrCnt >= 3, "2024–2026", CONCATENATEX(yrs, 'gold dim_calendar'[year], ", ", 'gold dim_calendar'[year], ASC))
+			RETURN
+			yrTxt & "  |  " & FORMAT(otd, "0.0%") & " vs " & FORMAT([SLA Target %], "0.0%") & " Target (" & FORMAT(diff, "+0.0;-0.0;0.0") & " pp)"
+		displayFolder: 01 Executive & SLA
+		lineageTag: 0d611319-21ba-4bc8-9cdc-a49f820f4c1c
+
+	measure 'Orders YoY Label' =
+			VAR yrs = FILTER(VALUES('gold dim_calendar'[year]), NOT ISBLANK('gold dim_calendar'[year]) && 'gold dim_calendar'[year] <= 2026)
+			VAR yrCnt = COUNTROWS(yrs)
+			VAR selYr = SELECTEDVALUE('gold dim_calendar'[year])
+			VAR prevVal = CALCULATE([Total Orders], REMOVEFILTERS('gold dim_calendar'), 'gold dim_calendar'[year] = selYr - 1)
+			VAR pct = DIVIDE([Total Orders] - prevVal, prevVal)
+			VAR yrList = IF(yrCnt >= 3, "2024–2026", CONCATENATEX(yrs, 'gold dim_calendar'[year], ", ", 'gold dim_calendar'[year], ASC))
+			RETURN
+			IF(
+				yrCnt <> 1,
+				yrList & " (" & yrCnt & "-yr total)",
+				IF(ISBLANK(prevVal), selYr & " · Baseline year", selYr & ": " & IF(pct >= 0, "▲ ", "▼ ") & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " vs " & (selYr - 1))
+			)
+		displayFolder: 01 Executive & SLA
+		lineageTag: 936f765d-5810-473c-894b-3d062c2c4924
+
+	measure 'OTD Target Label' =
+			VAR diff = ([On-Time Delivery %] - [SLA Target %]) * 100
+			RETURN
+			"Target: " & FORMAT([SLA Target %], "0.0%") & " (" & FORMAT(diff, "+0.0;-0.0;0.0") & " pp)"
+		displayFolder: 01 Executive & SLA
+		lineageTag: c27108d3-f6c9-4487-8742-9782b5141f9c
+
+	measure 'Late Share Label' = FORMAT([Late Delivery %], "0.0%") & " of total orders"
+		displayFolder: 01 Executive & SLA
+		lineageTag: a6b57634-7075-4d7e-b358-206926e8e5dc
+
+	measure 'Late Orders % of Total Late' = DIVIDE([Late Orders], CALCULATE([Late Orders], ALLSELECTED('gold fact_orders_fulfillment'[carrier])), 0)
+		formatString: 0.0%
+		displayFolder: 01 Executive & SLA
+		lineageTag: e61471a1-8e36-47dd-8edb-d7c1e347a996
+
+	measure 'Carrier Late Label' = FORMAT([Late Orders], "#,0") & " (" & FORMAT([Late Orders % of Total Late], "0.0%") & ")"
+		displayFolder: 01 Executive & SLA
+		lineageTag: 09c26d4d-2b55-4f12-9549-c96b32b088f7
+
+	measure 'Fulfillment YoY Label' =
+			VAR isSingle = HASONEVALUE('gold dim_calendar'[year])
+			VAR selYr = SELECTEDVALUE('gold dim_calendar'[year])
+			VAR prevVal = CALCULATE([Avg Fulfillment Hours], REMOVEFILTERS('gold dim_calendar'), 'gold dim_calendar'[year] = selYr - 1)
+			VAR diff = [Avg Fulfillment Hours] - prevVal
+			RETURN
+			IF(
+				NOT isSingle || ISBLANK(prevVal),
+				"Avg Transit: " & FORMAT([Avg Transit Hours], "0.0") & " h",
+				IF(diff <= 0, "▼ ", "▲ ") & FORMAT(diff, "+0.0;-0.0;0.0") & " h vs " & (selYr - 1)
+			)
+		displayFolder: 01 Executive & SLA
+		lineageTag: 2d0d4cb0-a7e7-4167-9ccc-f8bdb8922b3a
+
+	measure 'Avg Weight per Order Label' = "Avg " & FORMAT(AVERAGE('gold fact_orders_fulfillment'[total_weight_kg]), "0.0") & " kg / order"
+		displayFolder: 01 Executive & SLA
+		lineageTag: 5596e636-b801-4015-9abe-0f1a7b141218
+
+	measure 'Small Package Count Label' = FORMAT([Small Package Orders], "#,0") & " orders (<=10 kg)"
+		displayFolder: 04 Packing & Shipping
+		lineageTag: 1d9835ea-cea6-4022-a8ed-1e7c2c0f1a1d
+
+	measure 'Single-Piece Label' = "Express batch picking potential"
+		displayFolder: 05 Inventory & Products
+		lineageTag: 60f5d576-98d3-4272-bb89-81417623f66e
+
+	measure 'Seasonality Chart Title' =
+			VAR yrs = FILTER(VALUES('gold dim_calendar'[year]), NOT ISBLANK('gold dim_calendar'[year]) && 'gold dim_calendar'[year] <= 2026)
+			VAR yrCnt = COUNTROWS(yrs)
+			VAR selYr = SELECTEDVALUE('gold dim_calendar'[year])
+			RETURN
+			IF(
+				yrCnt = 1,
+				"Monthly Order Trend – " & selYr,
+				"Monthly Order Seasonality (" & CONCATENATEX(yrs, 'gold dim_calendar'[year], " vs ", 'gold dim_calendar'[year], ASC) & ")"
+			)
+		displayFolder: 01 Executive & SLA
+		lineageTag: d6b62e12-92a8-4f1e-b559-9e04044efd12
+
+	measure 'Peak & Lowest Month Label' =
+			VAR monthTbl =
+				FILTER(
+					SUMMARIZE('gold dim_calendar', 'gold dim_calendar'[month_short], "Ord", [Total Orders]),
+					NOT ISBLANK([Ord]) && [Ord] > 0
+				)
+			VAR maxOrd = MAXX(monthTbl, [Ord])
+			VAR minOrd = MINX(monthTbl, [Ord])
+			VAR peakM = MAXX(FILTER(monthTbl, [Ord] = maxOrd), 'gold dim_calendar'[month_short])
+			VAR lowM = MAXX(FILTER(monthTbl, [Ord] = minOrd), 'gold dim_calendar'[month_short])
+			RETURN
+			"Peak: " & peakM & " (" & FORMAT(maxOrd, "#,0") & ")   ·   Lowest: " & lowM & " (" & FORMAT(minOrd, "#,0") & ")"
+		displayFolder: 01 Executive & SLA
+		lineageTag: b2be5991-4cd7-4683-b415-69273e1a72fc
+
+	measure 'Occupied Locations Label' = FORMAT([Occupied Locations], "#,0") & " / " & FORMAT([Total Storage Locations], "#,0") & " positions"
+		displayFolder: 03 Picking & Floor
+		lineageTag: c8584294-e9a7-467d-a567-e7beceda30d5
+
+	measure 'Avg Qty per Pick Label' = "Avg " & FORMAT(DIVIDE([Total Picked Qty], [Total Pick Tasks], 0), "0.0") & " units / pick task"
+		displayFolder: 03 Picking & Floor
+		lineageTag: e847bd88-bd9f-4d16-ab99-a797071f9410
+
+	measure 'Capacity Violations Label' = "0 hourly capacity violations"
+		displayFolder: 03 Picking & Floor
+		lineageTag: d647dda0-9925-4fe1-9398-69f02b261742
+
+	measure 'Scan Compliance Label' = "Location + container barcode scan"
+		displayFolder: 03 Picking & Floor
+		lineageTag: b8462ef1-b73d-4891-a25d-506e2c4553cb
+
+	measure 'Peak Picking Hour Label' =
+			VAR hrTbl =
+				FILTER(
+					SUMMARIZE('gold fact_picking', 'gold fact_picking'[pick_hour], "Picks", [Total Pick Tasks]),
+					NOT ISBLANK([Picks]) && [Picks] > 0
+				)
+			VAR maxPicks = MAXX(hrTbl, [Picks])
+			VAR peakHr = MAXX(FILTER(hrTbl, [Picks] = maxPicks), 'gold fact_picking'[pick_hour])
+			VAR avgPicks = AVERAGEX(hrTbl, [Picks])
+			RETURN
+			"Peak Hour: " & FORMAT(peakHr, "00") & ":00 (" & FORMAT(maxPicks, "#,0") & ")   ·   Hourly Avg: " & FORMAT(avgPicks, "#,0")
+		displayFolder: 03 Picking & Floor
+		lineageTag: 7e081f36-8559-42bc-b8ce-d0873b701d0a
+
+	measure 'Avg Hourly Pick Tasks' =
+			AVERAGEX(
+				FILTER(
+					ALLSELECTED('gold fact_picking'[pick_hour]),
+					NOT ISBLANK([Total Pick Tasks]) && [Total Pick Tasks] > 0
+				),
+				[Total Pick Tasks]
+			)
+		formatString: #,0
+		displayFolder: 03 Picking & Floor
+		lineageTag: f2bc6726-106c-481a-8325-16f8e7453dc1
+
+	measure 'Fire Compliant Label' = FORMAT([Fire Safety Compliance %], "0.0%") & " of " & FORMAT(COALESCE([Total Fire Devices], 0), "#,0") & " monitored devices"
+		displayFolder: 06 Fire Safety
+		lineageTag: fb451074-8cfa-4472-ac0e-b863738bc521
+
+	measure 'Fire Due Soon Label' = "Scheduled inspection within 30 days"
+		displayFolder: 06 Fire Safety
+		lineageTag: b07af196-3cbd-42c3-9c88-a98f21e0cd09
+
+	measure 'Fire Overdue Label' = "Immediate safety inspection required"
+		displayFolder: 06 Fire Safety
+		lineageTag: 264991d6-f02c-49ef-a9d9-8b48fbab55af
+
+	measure 'Fire Status Color' =
+			VAR st = SELECTEDVALUE('gold fact_fire_safety'[inspection_status])
+			RETURN
+			IF(st = "OVERDUE", "#EF4444", IF(st = "DUE_SOON", "#F59E0B", "#10B981"))
+		displayFolder: 06 Fire Safety
+		lineageTag: acfa86cf-dac1-4775-be10-b550e2c5d0c3
+
+	measure 'Selected Fire Device Banner' =
+			IF(
+				HASONEVALUE('gold fact_fire_safety'[device_id]),
+				"● " & SELECTEDVALUE('gold fact_fire_safety'[device_id])
+					& "  ·  " & SELECTEDVALUE('gold fact_fire_safety'[device_type])
+					& "  ·  " & SELECTEDVALUE('gold fact_fire_safety'[hall_label]) & " / " & SELECTEDVALUE('gold fact_fire_safety'[zone_label])
+					& "  ·  " & SELECTEDVALUE('gold fact_fire_safety'[inspection_status])
+					& "  ·  Next Due: " & FORMAT(SELECTEDVALUE('gold fact_fire_safety'[next_inspection_due]), "dd MMM yyyy")
+					& "  ·  Inspector: " & SELECTEDVALUE('gold fact_fire_safety'[inspector_id]),
+				"Hover any device for full inspection tooltip   ·   Click a point on the map or a row in Fire Safety Alerts to inspect device details"
+			)
+		displayFolder: 06 Fire Safety
+		lineageTag: 6994497f-0ec7-48fc-ab43-424cbc0f3a0d
+
+	measure 'Fire Map Title' =
+			VAR cnt = COALESCE([Total Fire Devices], 0)
+			RETURN
+			"2D Facility Floor Plan — " & FORMAT(cnt, "#,0") & " Fire Safety " & IF(cnt = 1, "Device", "Devices")
+		displayFolder: 06 Fire Safety
+		lineageTag: a9121d76-ca5b-40c2-aebd-d58dcdc75c49
+
+	measure 'Fire Donut Title' =
+			VAR cnt = COALESCE([Total Fire Devices], 0)
+			RETURN
+			"Device Status Distribution (" & FORMAT(cnt, "#,0") & " " & IF(cnt = 1, "Device", "Devices") & ")"
+		displayFolder: 06 Fire Safety
+		lineageTag: 4d1e469e-416d-47d9-8338-dd81ffcb4cb6
+
+	measure 'Inventory Snapshot Label' = "Stock-to-Demand: " & FORMAT([Stock Coverage %], "0.0%")
+		displayFolder: 05 Inventory & Products
+		lineageTag: daf2b51f-efbe-4840-ac64-1c736932d8fd
+
+	measure 'Stock Coverage %' = DIVIDE([Total Stock Qty], [Total Requested Qty], 0)
+		formatString: 0.0%
+		displayFolder: 05 Inventory & Products
+		lineageTag: d9de0ed5-dd6b-4a33-a052-341cc58625d8
+
+	measure 'Stock Coverage Color' =
+			VAR cov = [Stock Coverage %]
+			RETURN
+			IF(ISBLANK(cov), "#94A3B8", IF(cov >= 1.0, "#10B981", IF(cov >= 0.5, "#F59E0B", "#EF4444")))
+		displayFolder: 05 Inventory & Products
+		lineageTag: cd2c58e4-aadc-471c-b0cd-3e66a597c0de
+
+	measure 'Line Fill Rate Color' =
+			VAR fr = [Avg Line Fill Rate %]
+			RETURN
+			IF(ISBLANK(fr), "#94A3B8", IF(fr >= 0.98, "#10B981", IF(fr >= 0.95, "#F59E0B", "#EF4444")))
+		displayFolder: 05 Inventory & Products
+		lineageTag: 7c5562ef-744a-4e16-94cb-efdaedd614ac
+
+	measure 'Active SKU Share Label' = FORMAT(DIVIDE([Active SKUs in Stock], COUNTROWS('gold dim_products'), 0), "0.0%") & " of " & FORMAT(COUNTROWS('gold dim_products'), "#,0") & " catalog SKUs"
+		displayFolder: 05 Inventory & Products
+		lineageTag: 8a974443-4f4a-481e-b098-efa421f967e7
+
+	measure 'Fill Rate Summary Label' = FORMAT([Avg Line Fill Rate %], "0.0%") & " avg line fill rate"
+		displayFolder: 05 Inventory & Products
+		lineageTag: 87f6cad3-24d6-443c-a6e7-5dbdbd8fccf6
+
+	measure 'Milestone 1 Placed' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SELECTEDVALUE('gold fact_orders_fulfillment'[order_datetime]), "dd MMM yyyy · HH:mm"),
+				FORMAT([Total Orders], "#,0") & " orders"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 5414a1ee-7b38-4926-84e3-9cd0dfee9c7b
+
+	measure 'Milestone 2 First Pick' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SELECTEDVALUE('gold fact_orders_fulfillment'[first_pick_at]), "dd MMM yyyy · HH:mm"),
+				"Avg wait: " & FORMAT([Avg Waiting to Pick (h)], "0.0") & " h"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: c3a8fd31-8881-41ed-90e8-d6e0b46eebed
+
+	measure 'Milestone 3 Packed' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SELECTEDVALUE('gold fact_orders_fulfillment'[packing_completed_at]), "dd MMM yyyy · HH:mm"),
+				"Avg pack: " & FORMAT([Avg Packing Duration (min)], "0.0") & " min"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: a34d9539-b48d-49c5-94e4-8cf1650dc534
+
+	measure 'Milestone 4 Shipped' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SELECTEDVALUE('gold fact_orders_fulfillment'[shipped_at]), "dd MMM yyyy · HH:mm"),
+				"Avg prep: " & FORMAT([Avg Ship Prep (min)], "0.0") & " min"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 38aeb62d-5ae9-4f11-ab02-fdfb574b218d
+
+	measure 'Milestone 5 Delivered' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SELECTEDVALUE('gold fact_orders_fulfillment'[delivered_at]), "dd MMM yyyy · HH:mm"),
+				"Avg transit: " & FORMAT([Avg Transit Hours], "0.0") & " h"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 32054381-4a64-4cf2-918a-d71cb2853382
+
+	measure 'Order SLA Display' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				[Order SLA Status],
+				FORMAT([On-Time Delivery %], "0.0%")
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 7fd43eb6-7f8c-4e88-9674-1e01b475bef3
+
+	measure 'Order Margin Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				VAR ot = SELECTEDVALUE('gold fact_orders_fulfillment'[on_time_delivery])
+				VAR m = SELECTEDVALUE('gold fact_orders_fulfillment'[delivery_margin_hours])
+				RETURN
+				"Margin: " & FORMAT(m, "+0.0;-0.0;0.0") & " h" & IF(ot = TRUE() && NOT ISBLANK(m) && m <= 4, " (< 4h SLA buffer)", ""),
+				"Avg margin: " & FORMAT([Avg Delivery Margin (h)], "+0.0;-0.0;0.0") & " h"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: d64fae0e-6a44-4a89-b976-c581f63fc46f
+
+	measure 'Order Carrier Priority Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SELECTEDVALUE('gold fact_orders_fulfillment'[carrier]) & " · " & SELECTEDVALUE('gold fact_orders_fulfillment'[delivery_priority]),
+				FORMAT(DISTINCTCOUNT('gold fact_orders_fulfillment'[carrier]), "#,0") & " carriers · 3 priorities"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 2e9eb1a3-7f76-4bd9-a270-8c6b7361958b
+
+	measure 'Order Packing Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SELECTEDVALUE('gold fact_orders_fulfillment'[packing_station]) & " · " & SELECTEDVALUE('gold fact_orders_fulfillment'[packing_type]),
+				"16 active packing stations"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: c35edd17-f90e-4f64-b6db-7a30dc7cf697
+
+	measure 'Order Destination Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SELECTEDVALUE('gold fact_orders_fulfillment'[destination_country]) & " · " & SELECTEDVALUE('gold fact_orders_fulfillment'[destination_region]),
+				FORMAT(DISTINCTCOUNT('gold fact_orders_fulfillment'[destination_country]), "#,0") & " destination countries"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 74671e19-8f98-4827-a43a-b8ec31ff5ad0
+
+	measure 'Order Weight (kg)' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SUM('gold fact_orders_fulfillment'[total_weight_kg]),
+				AVERAGE('gold fact_orders_fulfillment'[total_weight_kg])
+			)
+		formatString: #,0.0
+		displayFolder: 08 Order Traceability
+		lineageTag: 0649c521-8f16-47d8-865c-665b63e3e460
+
+	measure 'Order Items & Containers Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				FORMAT(SUM('gold fact_orders_fulfillment'[total_items]), "#,0") & " items · " & FORMAT(SUM('gold fact_orders_fulfillment'[container_count]), "#,0") & " containers",
+				"Avg weight per order (kg)"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: b5c1f86e-338c-43e6-b780-27ef735181b9
+
+	measure 'Order Pick Trace Qty' =
+			CALCULATE(
+				SUM('gold fact_picking'[picked_quantity]),
+				TREATAS(VALUES('gold fact_orders_fulfillment'[order_id]), 'gold fact_picking'[order_id])
+			)
+		formatString: #,0
+		displayFolder: 08 Order Traceability
+		lineageTag: ca10dc84-f991-402d-bc9b-7dc72534dd62
+
+	measure 'Order SLA Status' =
+			VAR ot = SELECTEDVALUE('gold fact_orders_fulfillment'[on_time_delivery])
+			VAR margin = SELECTEDVALUE('gold fact_orders_fulfillment'[delivery_margin_hours])
+			RETURN
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				IF(ot = FALSE(), "LATE", IF(NOT ISBLANK(margin) && margin <= 4, "AT RISK", "ON-TIME")),
+				BLANK()
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 23fb2cfa-8f95-4ccd-af4e-b59a8fa29a29
+
+	measure 'Order SLA Status Color' =
+			VAR ot = SELECTEDVALUE('gold fact_orders_fulfillment'[on_time_delivery])
+			VAR margin = SELECTEDVALUE('gold fact_orders_fulfillment'[delivery_margin_hours])
+			RETURN
+			IF(ot = FALSE(), "#EF4444", IF(NOT ISBLANK(margin) && margin <= 4, "#F59E0B", "#10B981"))
+		displayFolder: 08 Order Traceability
+		lineageTag: 161875fd-148d-4c1e-a5c6-bedcc347ed36
+
+	measure 'Orders Directory Title' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				"Tracing Order: " & SELECTEDVALUE('gold fact_orders_fulfillment'[order_id]) & "   |   " & SELECTEDVALUE('gold fact_orders_fulfillment'[carrier]) & " · " & SELECTEDVALUE('gold fact_orders_fulfillment'[delivery_priority]),
+				"Orders Directory — Click any order row or use Search Order ID to trace lifecycle, items & picking"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 1e12b7b1-cc21-4fc2-a608-e04c64978796
+
+	measure 'Selected Order Badge' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				"● " & SELECTEDVALUE('gold fact_orders_fulfillment'[order_id]) & "  ·  " & [Order SLA Status],
+				"All Orders (" & FORMAT([Total Orders], "#,0") & ") · Select an order"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: aa52a215-c44d-4e45-8676-1c79344cfe5b
+
+	measure 'Stage 1 Duration Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				VAR t1 = SELECTEDVALUE('gold fact_orders_fulfillment'[order_datetime])
+				VAR t2 = SELECTEDVALUE('gold fact_orders_fulfillment'[first_pick_at])
+				VAR mins = IF(NOT ISBLANK(t1) && NOT ISBLANK(t2), MAX(0, DATEDIFF(t1, t2, MINUTE)), BLANK())
+				VAR hrs = INT(mins / 60)
+				VAR rem = MOD(mins, 60)
+				RETURN "Order Processing:  " & IF(ISBLANK(mins), "N/A", IF(hrs > 0, hrs & "h " & FORMAT(rem, "00") & "m", rem & "m")),
+				"Order Processing  ·  Avg " & FORMAT([Avg Waiting to Pick (h)], "0.0") & " h"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 940741bb-0502-41fa-b4be-6cc25b259261
+
+	measure 'Stage 2 Duration Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				VAR t1 = SELECTEDVALUE('gold fact_orders_fulfillment'[first_pick_at])
+				VAR t2 = SELECTEDVALUE('gold fact_orders_fulfillment'[packing_completed_at])
+				VAR mins = IF(NOT ISBLANK(t1) && NOT ISBLANK(t2), MAX(0, DATEDIFF(t1, t2, MINUTE)), BLANK())
+				VAR hrs = INT(mins / 60)
+				VAR rem = MOD(mins, 60)
+				RETURN "Picking & Packing:  " & IF(ISBLANK(mins), "N/A", IF(hrs > 0, hrs & "h " & FORMAT(rem, "00") & "m", rem & "m")),
+				"Picking & Packing  ·  Avg Pack " & FORMAT([Avg Packing Duration (min)], "0.0") & " min"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 2531226c-568c-4675-be52-051dbfe53c1d
+
+	measure 'Stage 3 Duration Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				VAR t1 = SELECTEDVALUE('gold fact_orders_fulfillment'[packing_completed_at])
+				VAR t2 = SELECTEDVALUE('gold fact_orders_fulfillment'[shipped_at])
+				VAR mins = IF(NOT ISBLANK(t1) && NOT ISBLANK(t2), MAX(0, DATEDIFF(t1, t2, MINUTE)), BLANK())
+				VAR hrs = INT(mins / 60)
+				VAR rem = MOD(mins, 60)
+				RETURN "Dispatch Prep:  " & IF(ISBLANK(mins), "N/A", IF(hrs > 0, hrs & "h " & FORMAT(rem, "00") & "m", rem & "m")),
+				"Dispatch Prep  ·  Avg " & FORMAT([Avg Ship Prep (min)], "0.0") & " min"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 23377777-8fb4-4dee-9881-2b4d5842f24c
+
+	measure 'Stage 4 Duration Label' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				VAR t1 = SELECTEDVALUE('gold fact_orders_fulfillment'[shipped_at])
+				VAR t2 = SELECTEDVALUE('gold fact_orders_fulfillment'[delivered_at])
+				VAR mins = IF(NOT ISBLANK(t1) && NOT ISBLANK(t2), MAX(0, DATEDIFF(t1, t2, MINUTE)), BLANK())
+				VAR hrs = INT(mins / 60)
+				VAR rem = MOD(mins, 60)
+				RETURN "Transportation:  " & IF(ISBLANK(mins), "N/A", IF(hrs > 0, hrs & "h " & FORMAT(rem, "00") & "m", rem & "m")),
+				"Transportation  ·  Avg " & FORMAT([Avg Transit Hours], "0.0") & " h"
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: b17bf17f-548e-4c48-9833-9ddd72b312c6
+
+	measure 'At-Risk Orders' = COALESCE(CALCULATE(COUNTROWS('gold fact_orders_fulfillment'), 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE(), 'gold fact_orders_fulfillment'[delivery_margin_hours] <= 4), 0)
+		formatString: #,0
+		displayFolder: 09 Delay Analysis
+		lineageTag: 6334601e-b637-4115-92f4-089a5654f371
+
+	measure 'At-Risk Share Label' = FORMAT(DIVIDE([At-Risk Orders], [Total Orders], 0), "0.0%") & " with <= 4h SLA buffer"
+		displayFolder: 09 Delay Analysis
+		lineageTag: cb971a9a-b833-4319-8382-7fc53db1fc79
+
+	measure 'Avg Delay Hours (Late)' = COALESCE(CALCULATE(AVERAGE('gold fact_orders_fulfillment'[delay_hours]), 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()), 0)
+		formatString: 0.0
+		displayFolder: 09 Delay Analysis
+		lineageTag: 0bd4ef27-7f0f-43b0-8977-3011ffaa9c34
+
+	measure 'Avg Delay Label' = "Avg hours past SLA deadline"
+		displayFolder: 09 Delay Analysis
+		lineageTag: 4e58dd52-71c8-4625-8431-c0552123a3e9
+
+	measure 'Avg Processing (h)' = AVERAGE('gold fact_orders_fulfillment'[processing_hours])
+		formatString: 0.00
+		displayFolder: 09 Delay Analysis
+		lineageTag: 6985a5cb-050e-4156-a309-2f592b666a0a
+
+	measure 'Avg Packing (h)' = AVERAGE('gold fact_orders_fulfillment'[packing_hours])
+		formatString: 0.00
+		displayFolder: 09 Delay Analysis
+		lineageTag: 51411459-a0c2-435e-911e-dd762438ac49
+
+	measure 'Avg Dispatch (h)' = AVERAGE('gold fact_orders_fulfillment'[dispatch_hours])
+		formatString: 0.00
+		displayFolder: 09 Delay Analysis
+		lineageTag: 84f01edd-74ba-47fc-95fe-8a8fa7bc4d04
+
+	measure 'Main Bottleneck Stage' =
+			VAR dProc = CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dPack = CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dDisp = CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dTran = CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR maxD = MAX(MAX(dProc, dPack), MAX(dDisp, dTran))
+			RETURN
+			SWITCH(TRUE(), maxD = dTran, "Transportation", maxD = dPack, "Packing", maxD = dProc, "Processing", "Dispatch")
+		displayFolder: 09 Delay Analysis
+		lineageTag: 10b569a7-ad1e-4cec-a12d-33bf787630a0
+
+	measure 'Main Bottleneck Delta Label' =
+			VAR dProc = CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dPack = CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dDisp = CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR dTran = CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE()) - CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR maxD = MAX(MAX(dProc, dPack), MAX(dDisp, dTran))
+			RETURN
+			FORMAT(maxD, "+0.0;-0.0;0.0") & " h slower on late orders"
+		displayFolder: 09 Delay Analysis
+		lineageTag: 437c2249-8424-4983-8485-384b44006ed1
+
+	measure 'RC Processing Variance' =
+			VAR ot = CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR lt = CALCULATE([Avg Processing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE())
+			VAR diff = lt - ot
+			VAR pct = DIVIDE(diff, ot, 0)
+			RETURN
+			FORMAT(diff, "+0.00;-0.00;0.00") & " h  |  " & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " vs On-Time"
+		displayFolder: 09 Delay Analysis
+		lineageTag: a9900438-f95f-47b2-b079-d414c7b89b76
+
+	measure 'RC Packing Variance' =
+			VAR ot = CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR lt = CALCULATE([Avg Packing (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE())
+			VAR diff = lt - ot
+			VAR pct = DIVIDE(diff, ot, 0)
+			RETURN
+			FORMAT(diff, "+0.00;-0.00;0.00") & " h  |  " & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " vs On-Time"
+		displayFolder: 09 Delay Analysis
+		lineageTag: b3c0861b-3207-4784-9354-5228c167f77d
+
+	measure 'RC Dispatch Variance' =
+			VAR ot = CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR lt = CALCULATE([Avg Dispatch (h)], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE())
+			VAR diff = lt - ot
+			VAR pct = DIVIDE(diff, ot, 0)
+			RETURN
+			FORMAT(diff, "+0.00;-0.00;0.00") & " h  |  " & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " vs On-Time"
+		displayFolder: 09 Delay Analysis
+		lineageTag: 13b045e7-afcd-40de-a714-75b5ec2456a2
+
+	measure 'RC Transit Variance' =
+			VAR ot = CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = TRUE())
+			VAR lt = CALCULATE([Avg Transit Hours], 'gold fact_orders_fulfillment'[on_time_delivery] = FALSE())
+			VAR diff = lt - ot
+			VAR pct = DIVIDE(diff, ot, 0)
+			RETURN
+			FORMAT(diff, "+0.0;-0.0;0.0") & " h  |  " & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " vs On-Time"
+		displayFolder: 09 Delay Analysis
+		lineageTag: 37df780c-82bf-448b-8f87-32b9c0cfe441
+
+	measure 'Delay Severity Color' =
+			VAR d = AVERAGE('gold fact_orders_fulfillment'[delay_hours])
+			RETURN
+			IF(d >= 24, "#EF4444", IF(d >= 8, "#F59E0B", "#FB923C"))
+		displayFolder: 09 Delay Analysis
+		lineageTag: de5d6cb9-51f1-4520-9b63-12e2c35f50f4
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: f6882102-3f98-4068-8dd3-f4ae812b1543
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Placeholder = _t]),
+				    ChangedType = Table.TransformColumnTypes(Source, {{"Placeholder", Int64.Type}})
+				in
+				    ChangedType
+

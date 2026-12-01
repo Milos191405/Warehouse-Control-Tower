@@ -1,0 +1,38 @@
+table 'gold dim_customers'
+	lineageTag: de4f48a1-714e-428c-9fcb-6843cc0709b4
+
+	column customer_id
+		dataType: string
+		lineageTag: c8d04234-3aa9-4449-afe2-3b9baf3bcd9e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: f0003e8b-1d4f-47f7-a65f-e526c8d6a05b
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: e75f102b-453d-4b71-9cfa-972831fab5c1
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_customers' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "dim_customers"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
