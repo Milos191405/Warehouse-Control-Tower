@@ -10,7 +10,6 @@ Layered Medallion architecture (**Bronze → Silver → Gold**) built in Postgre
 | `02_staging/` | Bronze Ingestion & DQ | Loads CSVs via `\copy` (`01_load_bronze.sql`) and audits row counts, PK/FK completeness, duplicates, whitespace, and casing (`02_validate_bronze.sql`) |
 | `03_transformations/` | Silver Layer | Creates typed Silver tables with `PK`/`FK` constraints (`01_create_silver_tables.sql`) and runs deduplication, trimming, uppercasing, and type casting (`02_transform_bronze_to_silver.sql`) |
 | `04_analytics/` | Gold Star Schema | Builds 4 dimensions + 4 operational fact tables (`01_create_gold_star_schema.sql`) and loads `gold.fact_fire_safety` (`02_create_gold_fire_safety.sql`) |
-| `05_kpis/` | Analytics & KPIs | Planned KPI and bottleneck SQL views feeding Power BI |
 
 ## Execution Order
 

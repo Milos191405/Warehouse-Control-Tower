@@ -7,7 +7,7 @@
 1. **Synthetic Data Generation (Python):** Deterministic simulation of calendar, storage topology, inventory, customer orders, picking capacity queues, packing stations, shipping transit, and fire safety inspections.
 2. **Controlled Data Quality Injection (Bronze):** Realistic staging anomalies (duplicates, whitespace, casing inconsistencies, missing non-key fields) to mirror real ERP/WMS extracts.
 3. **Medallion Data Warehouse (PostgreSQL):** Layered `bronze`, `silver`, and `gold` schemas with automated execution via `sql/run_sql_pipeline.ps1`.
-4. **Analytics & Reporting (SQL KPIs & Power BI):** Star-schema reporting, bottleneck diagnostics, and a dark-theme Control Tower dashboard with a 2D warehouse floor plan.
+4. **Analytics & Executive Reporting (Power BI & Web Showcase):** Gold Star Schema feeding an **8-page Power BI Control Tower** (`PBIP / PBIR / TMDL`, `75+` DAX measures, What-If simulator, 2D warehouse floor plan) and a [live Next.js web showcase](https://warehouse-control-tower-showcase.vercel.app/).
 
 ---
 
@@ -110,13 +110,14 @@ Warehouse Control Tower/
 │   ├── 02_staging/           # Bronze \copy loader & DQ validation queries
 │   ├── 03_transformations/   # Silver DDL & Bronze -> Silver cleaning ETL
 │   ├── 04_analytics/         # Gold star schema & fire safety fact table
-│   ├── 05_kpis/              # KPI & bottleneck SQL views (next step)
 │   ├── run_sql_pipeline.ps1  # Automated end-to-end psql runner
 │   └── README.md             # SQL layer documentation
 ├── powerbi/
+│   ├── Warehouse_Control_Tower.pbip
+│   ├── Warehouse_Control_Tower.Report/
+│   ├── Warehouse_Control_Tower.SemanticModel/
 │   ├── control_tower_dark_theme.json
 │   └── README.md             # Power BI design, theme & model guide
-├── notebooks/                # Exploratory & DQ notebooks
 ├── documentation/
 │   └── complete_project_documentation.md
 ├── run_pipeline.py           # Master Python pipeline runner
@@ -126,9 +127,8 @@ Warehouse Control Tower/
 
 ---
 
-## 7. Development Roadmap & Status
+## 7. Project Deliverables & Status
 
-### Completed
 - [x] Three-hall warehouse topology (`24,180` storage positions) and 16 packing stations
 - [x] Baden-Württemberg business calendar, shifts, and hourly capacity queue simulation
 - [x] Master Python generation & validation pipeline (`run_pipeline.py`, `validation.py`, diagnostics)
@@ -136,12 +136,8 @@ Warehouse Control Tower/
 - [x] Bronze layer: controlled DQ anomaly injection (`src/pipeline/bronze.py`), raw tables, and validation SQL
 - [x] Silver layer: deduplication, type casting, trimming/normalization, and referential integrity (`PK`/`FK`)
 - [x] Gold layer: 4 dimensions + 5 fact tables (`gold.*`) and automated `psql` runner (`sql/run_sql_pipeline.ps1`)
-- [x] Power BI dark theme (`powerbi/control_tower_dark_theme.json`) and 2D warehouse floor plan assets
-
-### Next Steps
-- [ ] SQL KPI & bottleneck views in `sql/05_kpis/`
-- [ ] Power BI Control Tower `.pbix` report, DAX measures, and drill-through pages
-- [ ] Exploratory / DQ Jupyter notebooks in `notebooks/`
+- [x] 8-page Power BI Control Tower (`powerbi/Warehouse_Control_Tower.pbip`, 75+ DAX measures, What-If simulator, 2D floor plan)
+- [x] Live interactive Next.js web showcase ([warehouse-control-tower-showcase.vercel.app](https://warehouse-control-tower-showcase.vercel.app/))
 
 ---
 

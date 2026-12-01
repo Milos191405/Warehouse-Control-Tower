@@ -1,6 +1,9 @@
 # Warehouse Control Tower
 
-End-to-end data engineering and analytics platform simulating a three-hall industrial distribution center in Germany—progressing from deterministic Python simulation to a layered PostgreSQL data warehouse (`Bronze -> Silver -> Gold`) and an interactive Power BI Control Tower.
+End-to-end data engineering and analytics platform simulating a three-hall industrial distribution center in Germany—progressing from deterministic Python simulation to a layered PostgreSQL data warehouse (`Bronze -> Silver -> Gold`) and an **8-page executive Power BI Control Tower** (PBIP / PBIR / TMDL).
+
+> **Live Interactive Showcase:** [**warehouse-control-tower-showcase.vercel.app**](https://warehouse-control-tower-showcase.vercel.app/)  
+> Explore the full analytical story, architecture, and all 8 Control Tower pages directly in the browser (built with Next.js, TypeScript & Tailwind CSS — no PostgreSQL or Power BI Desktop required).
 
 ## Architecture
 
@@ -9,15 +12,29 @@ flowchart LR
     A["Python Simulation<br/>(src/generators & run_pipeline.py)"] --> B["Bronze Layer<br/>(Raw CSV + Controlled DQ Issues)"]
     B --> C["Silver Layer<br/>(Deduplicated, Typed, Standardized)"]
     C --> D["Gold Star Schema<br/>(4 Dimensions + 5 Fact Tables)"]
-    D --> E["SQL KPIs & Power BI<br/>(Warehouse Control Tower)"]
+    D --> E["8-Page Power BI Control Tower<br/>(PBIP · 75+ DAX · What-If · 2D Twin)"]
 ```
 
 ## Key Highlights
 
-- **Warehouse Topology:** 3 halls (`Hall 1`, `Hall 2`, `Hall 3`), 12 zones, **24,180 storage locations**, 16 packing stations (`H1-KP`, `H1-GP`, `H3-GP`), and **86 fire safety devices** mapped to 2D floor coordinates.
-- **Validated Dataset (2024–2026):** `110,000` orders, `259,425` order lines, `261,053` picking tasks (`0` hourly capacity violations), `110,000` packing & shipping records (**93.28% On-Time Delivery**), and `16,926` opening inventory positions.
+- **Warehouse Topology:** 3 halls (`Hall 1`, `Hall 2`, `Hall 3`), 12 zones, **24,180 storage locations**, 16 packing stations (`H1-KP`, `H1-GP`, `H3-GP`), and **86 fire safety devices** mapped to 2D architectural floor coordinates (`X: 0..100`, `Y: 0..62`).
+- **Validated Dataset (2024–2026):** `110,000` orders, `259,425` order lines, `261,053` picking tasks (`100%` barcode scan compliance, `0` hourly capacity violations), `110,000` packing & shipping records (**93.3% On-Time Delivery** vs. `94.0%` SLA target), and `16,926` opening inventory positions (`1,787,348` units across `13,592` active SKUs).
 - **Realistic Data Quality Engineering:** `4,645` duplicate rows, `15,813` missing non-key values, `106,475` whitespace issues, and `11,116` casing anomalies injected in Bronze and cleanly resolved in Silver.
 - **Gold Star Schema:** 4 dimensions (`dim_calendar`, `dim_customers`, `dim_products`, `dim_locations`) + 5 fact tables (`fact_orders_fulfillment`, `fact_order_items`, `fact_picking`, `fact_inventory_snapshot`, `fact_fire_safety`).
+- **Key Analytical Discovery:** Root-cause analysis across `7,391` late orders proves **Transportation** is the dominant bottleneck (**+22.7 h / +46.0% slower** on late orders: `72.1 h` vs. `49.4 h`), with **Packing Duration** as a secondary factor (**+0.20 h / +40.1%**).
+
+## 8-Page Power BI Control Tower
+
+| Page | Focus | Highlights |
+| :--- | :--- | :--- |
+| **01 Executive Overview** | Operational Health & SLA | Dynamic status banner, Monthly Volume vs. OTD % (`94%` target line), Packing Type mix, Late Orders by Carrier (`UNKNOWN` in neutral gray), Priority SLA table |
+| **02 Demand & Seasonality** | Multi-Year Demand Patterns | Dynamic-title `2024 vs 2025 vs 2026` monthly overlay, Peak & Lowest month callout, Mon–Fri weekday split, seasonal distribution |
+| **03 Fulfillment & SLA** | Carriers, Packing & What-If | OTD % by Carrier (`94%` target), all 16 packing stations ranked descending, live **What-If Efficiency Simulator** (Batch Picking Gain % + Transit Reduction Hours) |
+| **04 Warehouse Floor** | Shift Load & Equipment | Independent Hall & Year slicers, Hourly Pick Tasks (`06:00–22:00`) with dashed Hourly Average & `10:00` Peak Hour KPI, Equipment mix, Zones `01–12` by Hall |
+| **05 Inventory & Products** | Stock vs. Demand Coverage | Dynamic `Stock-to-Demand` coverage KPI, Stock by Hall & Storage Type, Zones `01–12` stock distribution, Top Products with conditional formatting on Coverage % & Fill Rate % |
+| **06 Order Detail** | Single-Order Traceability | Searchable Order ID + Reset button, 5-step Milestone Tracker, 4-stage Time Breakdown strip, synchronized Orders Directory (`ON-TIME` / `AT RISK` / `LATE`), Line Items & `TREATAS` Picking Trace |
+| **07 Fire Safety** | 2D Digital Twin & Compliance | `70%` embedded 16:9 2D floor plan with interactive 86-device overlay + `30%` Status Donut & Alerts table, dynamic filtered titles, Selected Device inspection strip |
+| **08 Delay Analysis** | Root Cause Investigation | `Late Orders`, `Avg Delay (13.1 h)`, `At-Risk (3,297)`, dynamic `Main Bottleneck`, ON-TIME vs. LATE stage breakdown, 4-stage Delay Contribution cards, native **Drill-Through** to Page 06 |
 
 ## Repository Documentation
 
@@ -26,7 +43,7 @@ flowchart LR
 | **Full Project Docs** | [documentation/complete_project_documentation.md](documentation/complete_project_documentation.md) | Complete architecture, domain rules, data dictionary, DQ metrics, and roadmap |
 | **Python Simulation** | [src/generators/README.md](src/generators/README.md) | Synthetic data generators, shift/capacity rules, validation, and Bronze injection |
 | **SQL & PostgreSQL** | [sql/README.md](sql/README.md) | Medallion ETL (`Bronze -> Silver -> Gold`), automated `psql` runner, and KPI layer |
-| **Power BI** | [powerbi/README.md](powerbi/README.md) | Dark theme JSON, 2D warehouse floor plan, report architecture, and data model |
+| **Power BI** | [powerbi/README.md](powerbi/README.md) | 8-page PBIP/PBIR architecture, semantic model, DAX structure, 2D floor plan & write-back design |
 
 ## Quick Start
 
@@ -35,15 +52,16 @@ flowchart LR
 pip install -r requirements.txt
 python run_pipeline.py
 python src/generators/fire_safety.py
+python src/pipeline/bronze.py
 ```
 
-### 2. Build PostgreSQL Warehouse (Bronze -> Silver -> Gold)
+### 2. Build PostgreSQL Warehouse (`Bronze -> Silver -> Gold`)
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\sql\run_sql_pipeline.ps1
 ```
 
-### 3. Open in Power BI
-Connect Power BI Desktop to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`), load the `gold.*` tables, and import `powerbi/control_tower_dark_theme.json`.
+### 3. Open in Power BI Desktop
+Open `powerbi/Warehouse_Control_Tower.pbip` in Power BI Desktop (with *Store reports using enhanced metadata format* enabled in Preview Features) connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`).
 
 ## Data Source & Disclaimer
 
