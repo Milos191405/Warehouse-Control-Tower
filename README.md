@@ -1,9 +1,9 @@
 # Warehouse Control Tower
 
-End-to-end data engineering and analytics platform simulating a three-hall industrial distribution center in Germany—progressing from deterministic Python simulation to a layered PostgreSQL data warehouse (`Bronze -> Silver -> Gold`) and an **8-page executive Power BI Control Tower** (PBIP / PBIR / TMDL).
+End-to-end data engineering and analytics platform simulating a three-hall industrial distribution center in Germany—progressing from deterministic Python simulation to a layered PostgreSQL data warehouse (`Bronze -> Silver -> Gold`) and a **9-page executive Power BI Control Tower** (PBIP / PBIR / TMDL).
 
 > **Live Interactive Showcase:** [**warehouse-control-tower-showcase.vercel.app**](https://warehouse-control-tower-showcase.vercel.app/)  
-> Explore the full analytical story, architecture, and all 8 Control Tower pages directly in the browser (built with Next.js, TypeScript & Tailwind CSS — no PostgreSQL or Power BI Desktop required).
+> Explore the full analytical story, architecture, and all 9 Control Tower pages directly in the browser (built with Next.js, TypeScript & Tailwind CSS — no PostgreSQL or Power BI Desktop required).
 
 ## Architecture
 
@@ -11,8 +11,8 @@ End-to-end data engineering and analytics platform simulating a three-hall indus
 flowchart LR
     A["Python Simulation<br/>(src/generators & run_pipeline.py)"] --> B["Bronze Layer<br/>(Raw CSV + Controlled DQ Issues)"]
     B --> C["Silver Layer<br/>(Deduplicated, Typed, Standardized)"]
-    C --> D["Gold Star Schema<br/>(4 Dimensions + 5 Fact Tables)"]
-    D --> E["8-Page Power BI Control Tower<br/>(PBIP · 75+ DAX · What-If · 2D Twin)"]
+    C --> D["Gold Star Schema<br/>(4 Dimensions + 8 Fact Tables)"]
+    D --> E["9-Page Power BI Control Tower<br/>(PBIP · 90+ DAX · Slotting · 2D Twin)"]
 ```
 
 ## Key Highlights
@@ -20,10 +20,12 @@ flowchart LR
 - **Warehouse Topology:** 3 halls (`Hall 1`, `Hall 2`, `Hall 3`), 12 zones, **24,180 storage locations**, 16 packing stations (`H1-KP`, `H1-GP`, `H3-GP`), and **86 fire safety devices** mapped to 2D architectural floor coordinates (`X: 0..100`, `Y: 0..62`).
 - **Validated Dataset (2024–2026):** `110,000` orders, `259,425` order lines, `261,053` picking tasks (`100%` barcode scan compliance, `0` hourly capacity violations), `110,000` packing & shipping records (**93.3% On-Time Delivery** vs. `94.0%` SLA target), and `16,926` opening inventory positions (`1,787,348` units across `13,592` active SKUs).
 - **Realistic Data Quality Engineering:** `4,645` duplicate rows, `15,813` missing non-key values, `106,475` whitespace issues, and `11,116` casing anomalies injected in Bronze and cleanly resolved in Silver.
-- **Gold Star Schema:** 4 dimensions (`dim_calendar`, `dim_customers`, `dim_products`, `dim_locations`) + 5 fact tables (`fact_orders_fulfillment`, `fact_order_items`, `fact_picking`, `fact_inventory_snapshot`, `fact_fire_safety`).
-- **Key Analytical Discovery:** Root-cause analysis across `7,391` late orders proves **Transportation** is the dominant bottleneck (**+22.7 h / +46.0% slower** on late orders: `72.1 h` vs. `49.4 h`), with **Packing Duration** as a secondary factor (**+0.20 h / +40.1%**).
+- **Gold Star Schema:** 4 dimensions (`dim_calendar`, `dim_customers`, `dim_products`, `dim_locations`) + 8 fact tables (`fact_orders_fulfillment`, `fact_order_items`, `fact_picking`, `fact_inventory_snapshot`, `fact_fire_safety`, `fact_product_abc`, `fact_slotting_slots`, `fact_cross_hall_pick_flows`).
+- **Key Analytical Discoveries:**
+  - Root-cause analysis across `7,391` late orders proves **Transportation** is the dominant bottleneck (**+22.7 h / +46.0% slower** on late orders: `72.1 h` vs. `49.4 h`), with **Packing Duration** as a secondary factor (**+0.20 h / +40.1%**).
+  - Slotting & pick-flow analysis reveals **27.81% Cross-Hall Pick Share** (`72,610` picks outside the order's packing hall), **2,719 misplaced A-class fast-mover slots** (`2,295` Cross-Hall + `424` High Rack), and **1,580 slow/dead slots** occupying H1 & H3 Golden Zones ready to be reclaimed.
 
-## 8-Page Power BI Control Tower
+## 9-Page Power BI Control Tower
 
 | Page | Focus | Highlights |
 | :--- | :--- | :--- |
@@ -35,6 +37,7 @@ flowchart LR
 | **06 Order Detail** | Single-Order Traceability | Searchable Order ID + Reset button, 5-step Milestone Tracker, 4-stage Time Breakdown strip, synchronized Orders Directory (`ON-TIME` / `AT RISK` / `LATE`), Line Items & `TREATAS` Picking Trace |
 | **07 Fire Safety** | 2D Digital Twin & Compliance | `70%` embedded 16:9 2D floor plan with interactive 86-device overlay + `30%` Status Donut & Alerts table, dynamic filtered titles, Selected Device inspection strip |
 | **08 Delay Analysis** | Root Cause Investigation | `Late Orders`, `Avg Delay (13.1 h)`, `At-Risk (3,297)`, dynamic `Main Bottleneck`, ON-TIME vs. LATE stage breakdown, 4-stage Delay Contribution cards, native **Drill-Through** to Page 06 |
+| **09 Slotting** | ABC Velocity & Re-Slotting Plan | `7,947` A-Class SKUs (`80.0%` picks), `2,719` Misplaced Fast-Movers, `1,580` Slow/Dead in H1 & H3 Prime Slots, `27.81%` Cross-Hall Pick Share, ABC Pareto, Slotting Matrix, Priority Re-Slotting Action List, Cross-Hall Pick Flows & **Future Production Extension** (Power Apps + Power Automate) |
 
 ## Repository Documentation
 
@@ -43,7 +46,7 @@ flowchart LR
 | **Full Project Docs** | [documentation/complete_project_documentation.md](documentation/complete_project_documentation.md) | Complete architecture, domain rules, data dictionary, DQ metrics, and roadmap |
 | **Python Simulation** | [src/generators/README.md](src/generators/README.md) | Synthetic data generators, shift/capacity rules, validation, and Bronze injection |
 | **SQL & PostgreSQL** | [sql/README.md](sql/README.md) | Medallion ETL (`Bronze -> Silver -> Gold`), automated `psql` runner, and KPI layer |
-| **Power BI** | [powerbi/README.md](powerbi/README.md) | 8-page PBIP/PBIR architecture, semantic model, DAX structure, 2D floor plan & write-back design |
+| **Power BI** | [powerbi/README.md](powerbi/README.md) | 9-page PBIP/PBIR architecture, semantic model, DAX structure, ABC slotting, 2D floor plan & Power Apps roadmap |
 
 ## Quick Start
 

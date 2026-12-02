@@ -1,0 +1,136 @@
+table 'gold fact_product_abc'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000001
+
+	column product_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000002
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000003
+		summarizeBy: sum
+		sourceColumn: pick_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_picked_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000004
+		summarizeBy: sum
+		sourceColumn: total_picked_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000005
+		summarizeBy: sum
+		sourceColumn: distinct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_hall_picks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000006
+		summarizeBy: sum
+		sourceColumn: cross_hall_picks
+
+		annotation SummarizationSetBy = Automatic
+
+	column cross_hall_pick_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000007
+		summarizeBy: none
+		sourceColumn: cross_hall_pick_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column dominant_packing_hall
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000008
+		summarizeBy: none
+		sourceColumn: dominant_packing_hall
+
+		annotation SummarizationSetBy = Automatic
+
+	column dominant_packing_zone
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000009
+		summarizeBy: none
+		sourceColumn: dominant_packing_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column slot_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000010
+		summarizeBy: sum
+		sourceColumn: slot_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_stock_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000011
+		summarizeBy: sum
+		sourceColumn: total_stock_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000012
+		summarizeBy: none
+		sourceColumn: pick_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column cum_pick_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000013
+		summarizeBy: none
+		sourceColumn: cum_pick_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_class
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000014
+		summarizeBy: none
+		sourceColumn: abc_class
+		sortByColumn: abc_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-100000000015
+		summarizeBy: none
+		sourceColumn: abc_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_product_abc' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_product_abc"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table

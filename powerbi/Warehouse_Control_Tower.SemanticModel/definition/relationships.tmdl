@@ -158,3 +158,19 @@ relationship b9fb068e-54bd-414a-af2f-0759262c5de1
 	fromColumn: 'gold fact_picking'.pick_date
 	toColumn: 'gold dim_calendar'.date
 
+relationship 9c1a2e40-7b11-4f8a-91d2-400000000001
+	fromColumn: 'gold fact_product_abc'.product_id
+	toColumn: 'gold dim_products'.product_id
+
+relationship 9c1a2e40-7b11-4f8a-91d2-400000000002
+	fromColumn: 'gold fact_slotting_slots'.product_id
+	toColumn: 'gold dim_products'.product_id
+
+relationship 9c1a2e40-7b11-4f8a-91d2-400000000003
+	fromColumn: 'gold fact_slotting_slots'.location_id
+	toColumn: 'gold dim_locations'.location_id
+
+relationship 9c1a2e40-7b11-4f8a-91d2-400000000004
+	fromColumn: 'gold fact_slotting_slots'.abc_class
+	toColumn: dim_abc.abc_class
+

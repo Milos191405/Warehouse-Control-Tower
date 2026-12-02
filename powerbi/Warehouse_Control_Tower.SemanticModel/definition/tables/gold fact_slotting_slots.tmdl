@@ -1,0 +1,298 @@
+table 'gold fact_slotting_slots'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000001
+
+	column inventory_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000002
+		summarizeBy: none
+		sourceColumn: inventory_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000003
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000004
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hall_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000005
+		summarizeBy: none
+		sourceColumn: hall_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000006
+		summarizeBy: none
+		sourceColumn: zone_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_type
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000007
+		summarizeBy: none
+		sourceColumn: storage_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column picking_method
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000008
+		summarizeBy: none
+		sourceColumn: picking_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000009
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column level
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000010
+		summarizeBy: none
+		sourceColumn: level
+
+		annotation SummarizationSetBy = Automatic
+
+	column side
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000011
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000012
+		summarizeBy: none
+		sourceColumn: position_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000013
+		summarizeBy: sum
+		sourceColumn: stock_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column container_type
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000014
+		summarizeBy: none
+		sourceColumn: container_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_status
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000015
+		summarizeBy: none
+		sourceColumn: inventory_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column slot_pick_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000016
+		summarizeBy: sum
+		sourceColumn: slot_pick_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column slot_picked_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000017
+		summarizeBy: sum
+		sourceColumn: slot_picked_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_class
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000018
+		summarizeBy: none
+		sourceColumn: abc_class
+		sortByColumn: abc_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000019
+		summarizeBy: none
+		sourceColumn: abc_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_total_picks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000020
+		summarizeBy: sum
+		sourceColumn: sku_total_picks
+
+		annotation SummarizationSetBy = Automatic
+
+	column dominant_packing_hall
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000021
+		summarizeBy: none
+		sourceColumn: dominant_packing_hall
+
+		annotation SummarizationSetBy = Automatic
+
+	column dominant_packing_zone
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000022
+		summarizeBy: none
+		sourceColumn: dominant_packing_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column slot_tier
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000023
+		summarizeBy: none
+		sourceColumn: slot_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_prime_slot
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000024
+		summarizeBy: none
+		sourceColumn: is_prime_slot
+
+		annotation SummarizationSetBy = Automatic
+
+	column hall_matches_packing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000025
+		summarizeBy: none
+		sourceColumn: hall_matches_packing
+
+		annotation SummarizationSetBy = Automatic
+
+	column slotting_status
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000026
+		summarizeBy: none
+		sourceColumn: slotting_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_misplaced_fast_mover
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000027
+		summarizeBy: none
+		sourceColumn: is_misplaced_fast_mover
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_slow_or_dead_in_prime
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000028
+		summarizeBy: none
+		sourceColumn: is_slow_or_dead_in_prime
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_action
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000029
+		summarizeBy: none
+		sourceColumn: recommended_action
+
+		annotation SummarizationSetBy = Automatic
+
+	column action_priority_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000030
+		summarizeBy: none
+		sourceColumn: action_priority_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column re_slotting_impact_score
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000031
+		summarizeBy: sum
+		sourceColumn: re_slotting_impact_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_short =
+			SWITCH(
+				'gold fact_slotting_slots'[slotting_status],
+				"Misplaced Fast-Mover (Cross-Hall)", "Cross-Hall Fast-Mover",
+				"Misplaced Fast-Mover (High Rack)", "High-Rack Fast-Mover",
+				"Slow/Dead in Prime Slot", "Slow/Dead in Prime",
+				'gold fact_slotting_slots'[slotting_status]
+			)
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000032
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column action_short =
+			SWITCH(
+				'gold fact_slotting_slots'[slotting_status],
+				"Misplaced Fast-Mover (Cross-Hall)", "Move to H" & 'gold fact_slotting_slots'[dominant_packing_hall] & " Golden — near " & 'gold fact_slotting_slots'[dominant_packing_zone],
+				"Misplaced Fast-Mover (High Rack)", "Lower to H" & 'gold fact_slotting_slots'[dominant_packing_hall] & " Golden — near " & 'gold fact_slotting_slots'[dominant_packing_zone],
+				"Slow/Dead in Prime Slot", "Free Prime Slot → High Rack / Hall 2",
+				"Keep Current Slot"
+			)
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-200000000033
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_slotting_slots' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_slotting_slots"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table

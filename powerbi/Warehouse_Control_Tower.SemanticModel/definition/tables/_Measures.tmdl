@@ -761,6 +761,118 @@ table _Measures
 		displayFolder: 09 Delay Analysis
 		lineageTag: de5d6cb9-51f1-4520-9b63-12e2c35f50f4
 
+	measure 'A-Class SKUs' = CALCULATE(COUNTROWS('gold fact_product_abc'), 'gold fact_product_abc'[abc_class] = "A")
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000001
+
+	measure 'A-Class SKU Share Label' =
+			VAR aSkus = [A-Class SKUs]
+			VAR totSkus = COUNTROWS('gold fact_product_abc')
+			RETURN
+			FORMAT(DIVIDE(aSkus, totSkus, 0), "0.0%") & " of stocked SKUs (first 80% picks)"
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000002
+
+	measure 'A-Class Pick Share %' =
+			VAR aPicks = CALCULATE(SUM('gold fact_product_abc'[pick_count]), 'gold fact_product_abc'[abc_class] = "A")
+			VAR totPicks = SUM('gold fact_product_abc'[pick_count])
+			RETURN
+			DIVIDE(aPicks, totPicks, 0)
+		formatString: 0.0%
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000003
+
+	measure 'A-Class Picks Label' =
+			VAR aPicks = CALCULATE(SUM('gold fact_product_abc'[pick_count]), 'gold fact_product_abc'[abc_class] = "A")
+			VAR totPicks = SUM('gold fact_product_abc'[pick_count])
+			RETURN
+			FORMAT(aPicks, "#,0") & " of " & FORMAT(totPicks, "#,0") & " total picks"
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000004
+
+	measure 'Misplaced Fast-Movers' = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[is_misplaced_fast_mover] = TRUE())
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000005
+
+	measure 'Misplaced Fast-Movers Label' =
+			VAR ch = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[slotting_status] = "Misplaced Fast-Mover (Cross-Hall)")
+			VAR hr = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[slotting_status] = "Misplaced Fast-Mover (High Rack)")
+			RETURN
+			FORMAT(ch, "#,0") & " Cross-Hall  |  " & FORMAT(hr, "#,0") & " High Rack"
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000006
+
+	measure 'Slow & Dead in Prime Slots' = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[is_slow_or_dead_in_prime] = TRUE())
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000007
+
+	measure 'Prime Slots Recovery Label' =
+			VAR h1 = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[is_slow_or_dead_in_prime] = TRUE(), 'gold fact_slotting_slots'[slot_tier] = "H1 Golden Zone")
+			VAR h3 = CALCULATE(COUNTROWS('gold fact_slotting_slots'), 'gold fact_slotting_slots'[is_slow_or_dead_in_prime] = TRUE(), 'gold fact_slotting_slots'[slot_tier] = "H3 Golden Zone")
+			RETURN
+			FORMAT(h1, "#,0") & " in H1 Golden  |  " & FORMAT(h3, "#,0") & " in H3 Golden"
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000008
+
+	measure 'Cross-Hall Pick Share %' =
+			VAR chPicks = CALCULATE(SUM('gold fact_cross_hall_pick_flows'[pick_count]), 'gold fact_cross_hall_pick_flows'[is_cross_hall] = TRUE())
+			VAR totPicks = SUM('gold fact_cross_hall_pick_flows'[pick_count])
+			RETURN
+			DIVIDE(chPicks, totPicks, 0)
+		formatString: 0.00%
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000009
+
+	measure 'Cross-Hall Picks Label' =
+			VAR chPicks = CALCULATE(SUM('gold fact_cross_hall_pick_flows'[pick_count]), 'gold fact_cross_hall_pick_flows'[is_cross_hall] = TRUE())
+			RETURN
+			FORMAT(chPicks, "#,0") & " picks outside packing hall"
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000010
+
+	measure 'ABC SKU Count' = COUNTROWS('gold fact_product_abc')
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000011
+
+	measure 'ABC Pick Count' = SUM('gold fact_product_abc'[pick_count])
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000012
+
+	measure 'ABC Cumulative Pick Share %' =
+			VAR curOrd = MAX('gold fact_product_abc'[abc_sort_order])
+			VAR cumPicks = CALCULATE(SUM('gold fact_product_abc'[pick_count]), FILTER(ALLSELECTED('gold fact_product_abc'[abc_class], 'gold fact_product_abc'[abc_sort_order]), 'gold fact_product_abc'[abc_sort_order] <= curOrd))
+			VAR totPicks = CALCULATE(SUM('gold fact_product_abc'[pick_count]), ALLSELECTED('gold fact_product_abc'))
+			RETURN
+			DIVIDE(cumPicks, totPicks, 0)
+		formatString: 0.0%
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000013
+
+	measure 'Slotting Slots Count' = COALESCE(COUNTROWS('gold fact_slotting_slots'), 0)
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000014
+
+	measure 'Slotting Picks Affected' = SUM('gold fact_slotting_slots'[slot_pick_count])
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000015
+
+	measure 'Cross-Hall Flow Picks' = CALCULATE(SUM('gold fact_cross_hall_pick_flows'[pick_count]), 'gold fact_cross_hall_pick_flows'[is_cross_hall] = TRUE())
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000016
+
+	measure 'Cross-Hall Flow Orders' = CALCULATE(SUM('gold fact_cross_hall_pick_flows'[distinct_orders]), 'gold fact_cross_hall_pick_flows'[is_cross_hall] = TRUE())
+		formatString: #,0
+		displayFolder: 10 Slotting & Optimization
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000017
+
 	column Placeholder
 		dataType: int64
 		isHidden

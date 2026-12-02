@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["gold dim_calendar","gold dim_customers","gold dim_locations","gold dim_products","gold fact_fire_safety","gold fact_inventory_snapshot","gold fact_order_items","gold fact_orders_fulfillment","gold fact_picking","_Measures"]
+annotation PBI_QueryOrder = ["gold dim_calendar","gold dim_customers","gold dim_locations","gold dim_products","gold fact_fire_safety","gold fact_inventory_snapshot","gold fact_order_items","gold fact_orders_fulfillment","gold fact_picking","gold fact_product_abc","gold fact_slotting_slots","gold fact_cross_hall_pick_flows","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -46,6 +46,10 @@ ref table LocalDateTable_a9c46baa-bb13-4af5-b452-be8ae1fcf07a
 ref table _Measures
 ref table 'Pack Speed Improvement'
 ref table 'Transit Reduction Hours'
+ref table 'gold fact_product_abc'
+ref table 'gold fact_slotting_slots'
+ref table 'gold fact_cross_hall_pick_flows'
+ref table dim_abc
 
 ref cultureInfo en-US
 

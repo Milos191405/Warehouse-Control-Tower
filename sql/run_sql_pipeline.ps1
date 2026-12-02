@@ -27,7 +27,8 @@ $files = @(
     "sql/03_transformations/01_create_silver_tables.sql",
     "sql/03_transformations/02_transform_bronze_to_silver.sql",
     "sql/04_analytics/01_create_gold_star_schema.sql",
-    "sql/04_analytics/02_create_gold_fire_safety.sql"
+    "sql/04_analytics/02_create_gold_fire_safety.sql",
+    "sql/04_analytics/03_create_gold_slotting.sql"
 )
 
 # Ask for password once (not stored anywhere, only for this session)
@@ -77,7 +78,10 @@ UNION ALL SELECT 'fact_orders_fulfillment', COUNT(*) FROM gold.fact_orders_fulfi
 UNION ALL SELECT 'fact_order_items', COUNT(*) FROM gold.fact_order_items
 UNION ALL SELECT 'fact_picking', COUNT(*) FROM gold.fact_picking
 UNION ALL SELECT 'fact_inventory_snapshot', COUNT(*) FROM gold.fact_inventory_snapshot
-UNION ALL SELECT 'fact_fire_safety', COUNT(*) FROM gold.fact_fire_safety;
+UNION ALL SELECT 'fact_fire_safety', COUNT(*) FROM gold.fact_fire_safety
+UNION ALL SELECT 'fact_product_abc', COUNT(*) FROM gold.fact_product_abc
+UNION ALL SELECT 'fact_slotting_slots', COUNT(*) FROM gold.fact_slotting_slots
+UNION ALL SELECT 'fact_cross_hall_pick_flows', COUNT(*) FROM gold.fact_cross_hall_pick_flows;
 "@
     Write-Host ("DONE in {0:N1}s" -f $total.Elapsed.TotalSeconds) -ForegroundColor Green
 }

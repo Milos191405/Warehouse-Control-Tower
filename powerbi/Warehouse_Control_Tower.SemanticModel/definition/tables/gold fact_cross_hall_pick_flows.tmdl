@@ -1,0 +1,106 @@
+table 'gold fact_cross_hall_pick_flows'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000001
+
+	column pick_hall_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000002
+		summarizeBy: none
+		sourceColumn: pick_hall_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_zone_nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000003
+		summarizeBy: none
+		sourceColumn: pick_zone_nr
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_hall_zone_label
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000004
+		summarizeBy: none
+		sourceColumn: pick_hall_zone_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column picking_method
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000005
+		summarizeBy: none
+		sourceColumn: picking_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_hall_id
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000006
+		summarizeBy: none
+		sourceColumn: packing_hall_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_zone_code
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000007
+		summarizeBy: none
+		sourceColumn: packing_zone_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_area
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000008
+		summarizeBy: none
+		sourceColumn: packing_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cross_hall
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000009
+		summarizeBy: none
+		sourceColumn: is_cross_hall
+
+		annotation SummarizationSetBy = Automatic
+
+	column pick_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000010
+		summarizeBy: sum
+		sourceColumn: pick_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_picked_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000011
+		summarizeBy: sum
+		sourceColumn: total_picked_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-300000000012
+		summarizeBy: sum
+		sourceColumn: distinct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_cross_hall_pick_flows' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:5432", "warehouse_control_tower"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "fact_cross_hall_pick_flows"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
