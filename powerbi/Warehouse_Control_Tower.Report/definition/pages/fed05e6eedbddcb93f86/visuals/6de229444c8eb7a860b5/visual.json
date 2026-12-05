@@ -22,11 +22,12 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "delivery_priority"
+                  "Property": "priority_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.delivery_priority",
-              "nativeQueryRef": "delivery_priority"
+              "queryRef": "gold fact_orders_fulfillment.priority_label",
+              "nativeQueryRef": "Delivery Priority",
+              "displayName": "Delivery Priority"
             },
             {
               "field": {
@@ -86,6 +87,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold fact_orders_fulfillment"
+                  }
+                },
+                "Property": "priority_label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -95,14 +114,14 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12.5D"
+                  "Value": "11.5D"
                 }
               }
             },
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "2D"
                 }
               }
             },
@@ -209,7 +228,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_orders_fulfillment.delivery_priority"
+            "metadata": "gold fact_orders_fulfillment.priority_label"
           }
         },
         {

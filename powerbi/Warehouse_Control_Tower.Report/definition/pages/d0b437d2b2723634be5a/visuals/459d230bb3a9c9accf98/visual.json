@@ -22,10 +22,10 @@
                       "Entity": "gold dim_locations"
                     }
                   },
-                  "Property": "storage_type"
+                  "Property": "storage_type_label"
                 }
               },
-              "queryRef": "gold dim_locations.storage_type",
+              "queryRef": "gold dim_locations.storage_type_label",
               "nativeQueryRef": "storage_type"
             }
           ]
@@ -466,7 +466,7 @@
                 "Entity": "gold dim_locations"
               }
             },
-            "Property": "storage_type"
+            "Property": "storage_type_label"
           }
         },
         "type": "Categorical",

@@ -36,6 +36,48 @@ table _Measures
 		displayFolder: 01 Executive & SLA
 		lineageTag: e4af3e0b-569f-4983-861c-4a98a3d33efc
 
+	measure 'OTD Card Border Color' = IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000010
+
+	measure 'OTD Card Fill Color' = IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000011
+
+	measure 'OTD Variance Card Border Color' = IF([OTD vs Target (pts)] >= 0, "#10B981", "#EF4444")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000012
+
+	measure 'OTD Variance Card Fill Color' = IF([OTD vs Target (pts)] >= 0, "#0E241E", "#261418")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000013
+
+	measure 'Sim OTD Card Border Color' = IF([Simulated OTD %] >= [SLA Target %], "#10B981", "#F59E0B")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000014
+
+	measure 'Sim OTD Card Fill Color' = IF([Simulated OTD %] >= [SLA Target %], "#0E241E", "#261F12")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000015
+
+	measure 'Order SLA Card Border Color' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SWITCH([Order SLA Status], "LATE", "#EF4444", "AT RISK", "#F59E0B", "#10B981"),
+				IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000016
+
+	measure 'Order SLA Card Fill Color' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SWITCH([Order SLA Status], "LATE", "#261418", "AT RISK", "#261F12", "#0E241E"),
+				IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000017
+
 	measure 'Total Shipped Weight (t)' = DIVIDE(SUM('gold fact_orders_fulfillment'[total_weight_kg]), 1000, 0)
 		formatString: #,0.0
 		displayFolder: 01 Executive & SLA

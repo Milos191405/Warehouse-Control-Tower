@@ -22,10 +22,10 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "carrier"
+                  "Property": "carrier_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.carrier",
+              "queryRef": "gold fact_orders_fulfillment.carrier_label",
               "nativeQueryRef": "carrier",
               "active": true
             }
@@ -112,12 +112,12 @@
                             "Entity": "gold fact_orders_fulfillment"
                           }
                         },
-                        "Property": "carrier"
+                        "Property": "carrier_label"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'UNKNOWN'"
+                        "Value": "'Unknown'"
                       }
                     }
                   }

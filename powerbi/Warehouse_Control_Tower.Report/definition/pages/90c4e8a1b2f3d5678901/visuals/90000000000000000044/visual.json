@@ -37,10 +37,10 @@
                       "Entity": "gold fact_cross_hall_pick_flows"
                     }
                   },
-                  "Property": "picking_method"
+                  "Property": "picking_method_label"
                 }
               },
-              "queryRef": "gold fact_cross_hall_pick_flows.picking_method",
+              "queryRef": "gold fact_cross_hall_pick_flows.picking_method_label",
               "nativeQueryRef": "Equipment",
               "displayName": "Equipment"
             },
@@ -67,10 +67,10 @@
                       "Entity": "gold fact_cross_hall_pick_flows"
                     }
                   },
-                  "Property": "packing_area"
+                  "Property": "packing_area_label"
                 }
               },
-              "queryRef": "gold fact_cross_hall_pick_flows.packing_area",
+              "queryRef": "gold fact_cross_hall_pick_flows.packing_area_label",
               "nativeQueryRef": "Packing Area",
               "displayName": "Packing Area"
             },
@@ -289,7 +289,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_cross_hall_pick_flows.picking_method"
+            "metadata": "gold fact_cross_hall_pick_flows.picking_method_label"
           }
         },
         {
@@ -317,7 +317,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_cross_hall_pick_flows.packing_area"
+            "metadata": "gold fact_cross_hall_pick_flows.packing_area_label"
           }
         },
         {

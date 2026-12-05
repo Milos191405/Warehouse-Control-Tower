@@ -23,11 +23,12 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "carrier"
+                  "Property": "carrier_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.carrier",
-              "nativeQueryRef": "carrier"
+              "queryRef": "gold fact_orders_fulfillment.carrier_label",
+              "nativeQueryRef": "Carrier",
+              "displayName": "Carrier"
             },
             {
               "field": {
@@ -224,7 +225,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_orders_fulfillment.carrier"
+            "metadata": "gold fact_orders_fulfillment.carrier_label"
           }
         },
         {

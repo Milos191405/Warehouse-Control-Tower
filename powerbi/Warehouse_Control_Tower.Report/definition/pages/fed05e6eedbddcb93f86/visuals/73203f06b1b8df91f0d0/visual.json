@@ -22,11 +22,11 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "packing_type"
+                  "Property": "packing_type_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.packing_type",
-              "nativeQueryRef": "packing_type",
+              "queryRef": "gold fact_orders_fulfillment.packing_type_label",
+              "nativeQueryRef": "Packing Type",
               "active": true
             }
           ]

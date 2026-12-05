@@ -94,6 +94,35 @@ table 'gold fact_cross_hall_pick_flows'
 
 		annotation SummarizationSetBy = Automatic
 
+	column picking_method_label =
+			SWITCH(
+				'gold fact_cross_hall_pick_flows'[picking_method],
+				"VERTICAL_LIFT", "Vertical Lift",
+				"PICKING_CART", "Picking Cart",
+				"FORKLIFT", "Forklift",
+				"STAPLER", "Stapler",
+				"Unknown"
+			)
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000022
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column packing_area_label =
+			SWITCH(
+				'gold fact_cross_hall_pick_flows'[packing_area],
+				"KLEIN_PACKEN", "Small Packing",
+				"GROSS_PACKEN", "Large Packing",
+				"PALLET_PACKING", "Pallet Packing",
+				"Unknown"
+			)
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000023
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'gold fact_cross_hall_pick_flows' = m
 		mode: import
 		source =

@@ -22,10 +22,10 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "delivery_priority"
+                  "Property": "priority_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.delivery_priority",
+              "queryRef": "gold fact_orders_fulfillment.priority_label",
               "nativeQueryRef": "delivery_priority",
               "active": true
             }

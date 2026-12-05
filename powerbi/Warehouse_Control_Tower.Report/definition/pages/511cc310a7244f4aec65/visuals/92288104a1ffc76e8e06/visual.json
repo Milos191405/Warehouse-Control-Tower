@@ -22,10 +22,10 @@
                       "Entity": "gold fact_picking"
                     }
                   },
-                  "Property": "picking_method"
+                  "Property": "picking_method_label"
                 }
               },
-              "queryRef": "gold fact_picking.picking_method",
+              "queryRef": "gold fact_picking.picking_method_label",
               "nativeQueryRef": "picking_method",
               "active": true
             }
@@ -112,12 +112,12 @@
                             "Entity": "gold fact_picking"
                           }
                         },
-                        "Property": "picking_method"
+                        "Property": "picking_method_label"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'UNKNOWN'"
+                        "Value": "'Unknown'"
                       }
                     }
                   }

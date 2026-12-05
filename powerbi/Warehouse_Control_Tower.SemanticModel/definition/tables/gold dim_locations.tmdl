@@ -76,6 +76,19 @@ table 'gold dim_locations'
 
 		annotation SummarizationSetBy = Automatic
 
+	column storage_type_label =
+			SWITCH(
+				'gold dim_locations'[storage_type],
+				"BOX_STORAGE", "Box Storage",
+				"PALLET_STORAGE", "Pallet Storage",
+				"Unknown"
+			)
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000020
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'gold dim_locations' = m
 		mode: import
 		source =

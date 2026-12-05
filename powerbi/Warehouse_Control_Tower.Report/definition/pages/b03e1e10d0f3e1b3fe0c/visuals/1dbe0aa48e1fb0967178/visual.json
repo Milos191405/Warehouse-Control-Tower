@@ -50,11 +50,12 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "delivery_priority"
+                  "Property": "priority_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.delivery_priority",
-              "nativeQueryRef": "delivery_priority"
+              "queryRef": "gold fact_orders_fulfillment.priority_label",
+              "nativeQueryRef": "Priority",
+              "displayName": "Priority"
             },
             {
               "field": {
@@ -64,11 +65,12 @@
                       "Entity": "gold fact_orders_fulfillment"
                     }
                   },
-                  "Property": "carrier"
+                  "Property": "carrier_label"
                 }
               },
-              "queryRef": "gold fact_orders_fulfillment.carrier",
-              "nativeQueryRef": "carrier"
+              "queryRef": "gold fact_orders_fulfillment.carrier_label",
+              "nativeQueryRef": "Carrier",
+              "displayName": "Carrier"
             },
             {
               "field": {
@@ -334,7 +336,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_orders_fulfillment.delivery_priority"
+            "metadata": "gold fact_orders_fulfillment.priority_label"
           }
         },
         {
@@ -348,7 +350,7 @@
             }
           },
           "selector": {
-            "metadata": "gold fact_orders_fulfillment.carrier"
+            "metadata": "gold fact_orders_fulfillment.carrier_label"
           }
         },
         {
