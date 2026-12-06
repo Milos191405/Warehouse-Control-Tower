@@ -1,0 +1,48 @@
+table 'ROI Initiatives'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000009
+
+	column initiative_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000010
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [initiative_id]
+
+	column Initiative
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000011
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Initiative]
+		sortByColumn: initiative_id
+
+	column 'Data Basis'
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000012
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data Basis]
+
+	column 'Rollout Approach'
+		dataType: string
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000013
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rollout Approach]
+
+	partition 'ROI Initiatives' = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"initiative_id", INTEGER,
+					"Initiative", STRING,
+					"Data Basis", STRING,
+					"Rollout Approach", STRING,
+					{
+						{1, "ABC Re-Slotting (Picking Labor)", "57,010 misplaced A-picks (27.8% cross-hall)", "Passive relocation during regular replenishment (~€0 CapEx)"},
+						{2, "BOX_200 Micro-Carton (Material & Void-Fill)", "27,802 small pkgs <= 0.5 kg (42.9% of small)", "Add 1 micro-carton SKU at H1-KP stations (less cardboard & plastic)"},
+						{3, "BOX_200 Faster Packing (Packing Labor)", "27,802 small pkgs <= 0.5 kg (-12s / pkg)", "Less void-fill stuffing & faster box sealing at H1-KP"}
+					}
+				)
+

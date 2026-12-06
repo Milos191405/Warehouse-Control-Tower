@@ -423,13 +423,6 @@
                   "Value": "'Center'"
                 }
               }
-            },
-            "alignmentHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
             }
           },
           "selector": {
@@ -444,13 +437,6 @@
                   "Value": "'Center'"
                 }
               }
-            },
-            "alignmentHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
             }
           },
           "selector": {
@@ -460,13 +446,6 @@
         {
           "properties": {
             "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            },
-            "alignmentHeader": {
               "expr": {
                 "Literal": {
                   "Value": "'Center'"

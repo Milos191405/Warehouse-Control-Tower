@@ -50,6 +50,12 @@ ref table 'gold fact_product_abc'
 ref table 'gold fact_slotting_slots'
 ref table 'gold fact_cross_hall_pick_flows'
 ref table dim_abc
+ref table 'Re-Slotting Coverage'
+ref table 'Pick Time Saved'
+ref table 'Labor Rate'
+ref table 'Micro-Box Saving'
+ref table 'ROI Initiatives'
+ref table 'Site Annual Volume'
 
 ref cultureInfo en-US
 

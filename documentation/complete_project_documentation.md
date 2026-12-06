@@ -7,7 +7,7 @@
 1. **Synthetic Data Generation (Python):** Deterministic simulation of calendar, storage topology, inventory, customer orders, picking capacity queues, packing stations, shipping transit, and fire safety inspections.
 2. **Controlled Data Quality Injection (Bronze):** Realistic staging anomalies (duplicates, whitespace, casing inconsistencies, missing non-key fields) to mirror real ERP/WMS extracts.
 3. **Medallion Data Warehouse (PostgreSQL):** Layered `bronze`, `silver`, and `gold` schemas with automated execution via `sql/run_sql_pipeline.ps1`.
-4. **Analytics & Executive Reporting (Power BI & Web Showcase):** Gold Star Schema feeding a **9-page Power BI Control Tower** (`PBIP / PBIR / TMDL`, `90+` DAX measures, What-If simulator, 2D warehouse floor plan, ABC slotting & cross-hall pick optimization) and a [live Next.js web showcase](https://warehouse-control-tower-showcase.vercel.app/).
+4. **Analytics & Executive Reporting (Power BI & Web Showcase):** Gold Star Schema feeding a **10-page Power BI Control Tower** (`PBIP / PBIR / TMDL`, `115+` DAX measures, What-If simulators, 2D warehouse floor plan, ABC slotting & assumption-driven ROI) and a [live Next.js web showcase](https://warehouse-control-tower-showcase.vercel.app/).
 
 ---
 

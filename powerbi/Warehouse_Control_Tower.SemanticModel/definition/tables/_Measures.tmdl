@@ -36,48 +36,6 @@ table _Measures
 		displayFolder: 01 Executive & SLA
 		lineageTag: e4af3e0b-569f-4983-861c-4a98a3d33efc
 
-	measure 'OTD Card Border Color' = IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000010
-
-	measure 'OTD Card Fill Color' = IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000011
-
-	measure 'OTD Variance Card Border Color' = IF([OTD vs Target (pts)] >= 0, "#10B981", "#EF4444")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000012
-
-	measure 'OTD Variance Card Fill Color' = IF([OTD vs Target (pts)] >= 0, "#0E241E", "#261418")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000013
-
-	measure 'Sim OTD Card Border Color' = IF([Simulated OTD %] >= [SLA Target %], "#10B981", "#F59E0B")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000014
-
-	measure 'Sim OTD Card Fill Color' = IF([Simulated OTD %] >= [SLA Target %], "#0E241E", "#261F12")
-		displayFolder: 01 Executive & SLA
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000015
-
-	measure 'Order SLA Card Border Color' =
-			IF(
-				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
-				SWITCH([Order SLA Status], "LATE", "#EF4444", "AT RISK", "#F59E0B", "#10B981"),
-				IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
-			)
-		displayFolder: 08 Order Traceability
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000016
-
-	measure 'Order SLA Card Fill Color' =
-			IF(
-				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
-				SWITCH([Order SLA Status], "LATE", "#261418", "AT RISK", "#261F12", "#0E241E"),
-				IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
-			)
-		displayFolder: 08 Order Traceability
-		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000017
-
 	measure 'Total Shipped Weight (t)' = DIVIDE(SUM('gold fact_orders_fulfillment'[total_weight_kg]), 1000, 0)
 		formatString: #,0.0
 		displayFolder: 01 Executive & SLA
@@ -803,6 +761,48 @@ table _Measures
 		displayFolder: 09 Delay Analysis
 		lineageTag: de5d6cb9-51f1-4520-9b63-12e2c35f50f4
 
+	measure 'OTD Card Border Color' = IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000010
+
+	measure 'OTD Card Fill Color' = IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000011
+
+	measure 'OTD Variance Card Border Color' = IF([OTD vs Target (pts)] >= 0, "#10B981", "#EF4444")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000012
+
+	measure 'OTD Variance Card Fill Color' = IF([OTD vs Target (pts)] >= 0, "#0E241E", "#261418")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000013
+
+	measure 'Sim OTD Card Border Color' = IF([Simulated OTD %] >= [SLA Target %], "#10B981", "#F59E0B")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000014
+
+	measure 'Sim OTD Card Fill Color' = IF([Simulated OTD %] >= [SLA Target %], "#0E241E", "#261F12")
+		displayFolder: 01 Executive & SLA
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000015
+
+	measure 'Order SLA Card Border Color' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SWITCH([Order SLA Status], "LATE", "#EF4444", "AT RISK", "#F59E0B", "#10B981"),
+				IF([On-Time Delivery %] >= [SLA Target %], "#10B981", "#F59E0B")
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000016
+
+	measure 'Order SLA Card Fill Color' =
+			IF(
+				HASONEVALUE('gold fact_orders_fulfillment'[order_id]),
+				SWITCH([Order SLA Status], "LATE", "#261418", "AT RISK", "#261F12", "#0E241E"),
+				IF([On-Time Delivery %] >= [SLA Target %], "#0E241E", "#261F12")
+			)
+		displayFolder: 08 Order Traceability
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-700000000017
+
 	measure 'A-Class SKUs' = CALCULATE(COUNTROWS('gold fact_product_abc'), 'gold fact_product_abc'[abc_class] = "A")
 		formatString: #,0
 		displayFolder: 10 Slotting & Optimization
@@ -914,6 +914,157 @@ table _Measures
 		formatString: #,0
 		displayFolder: 10 Slotting & Optimization
 		lineageTag: 9c1a2e40-7b11-4f8a-91d2-500000000017
+
+	measure 'Selected Re-Slotting Coverage' = SELECTEDVALUE('Re-Slotting Coverage'[Re-Slotting Coverage %], 0.50)
+		formatString: 0%
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000001
+
+	measure 'Selected Pick Time Saved (s)' = SELECTEDVALUE('Pick Time Saved'[Pick Time Saved (s)], 45)
+		formatString: 0\s
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000002
+
+	measure 'Selected Labor Rate (EUR/h)' = SELECTEDVALUE('Labor Rate'[Labor Rate (EUR/h)], 35)
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000003
+
+	measure 'Selected Micro-Box Saving (EUR)' = SELECTEDVALUE('Micro-Box Saving'[Micro-Box Saving (EUR)], 0.35)
+		formatString: €0.00
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000004
+
+	measure 'Selected Site Annual Orders' = SELECTEDVALUE('Site Annual Volume'[Annual Orders], 200000)
+		formatString: #,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000025
+
+	measure 'Volume Scale Factor' =
+			VAR modelAnnual = DIVIDE(COUNTROWS('gold fact_orders_fulfillment'), 3, 0)
+			RETURN
+			DIVIDE([Selected Site Annual Orders], modelAnnual, 1)
+		formatString: 0.00\x
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000026
+
+	measure 'Annual Misplaced A-Picks' =
+			DIVIDE(
+				CALCULATE(SUM('gold fact_slotting_slots'[slot_pick_count]), 'gold fact_slotting_slots'[is_misplaced_fast_mover] = TRUE()),
+				3,
+				0
+			) * [Volume Scale Factor]
+		formatString: #,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000005
+
+	measure 'Micro-Packages Eligible (<=0.5kg)' =
+			CALCULATE(
+				COUNTROWS('gold fact_orders_fulfillment'),
+				'gold fact_orders_fulfillment'[packing_type] = "SMALL_PACKAGE",
+				'gold fact_orders_fulfillment'[total_weight_kg] <= 0.5
+			)
+		formatString: #,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000006
+
+	measure 'Annual Micro-Packages' = DIVIDE([Micro-Packages Eligible (<=0.5kg)], 3, 0) * [Volume Scale Factor]
+		formatString: #,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000007
+
+	measure 'Re-Slotting Hours Saved / Yr' = DIVIDE([Annual Misplaced A-Picks] * [Selected Re-Slotting Coverage] * [Selected Pick Time Saved (s)], 3600, 0)
+		formatString: #,0.0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000008
+
+	measure 'Re-Slotting Savings / Yr (€)' = [Re-Slotting Hours Saved / Yr] * [Selected Labor Rate (EUR/h)]
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000009
+
+	measure 'BOX_200 Material Savings / Yr (€)' = [Annual Micro-Packages] * [Selected Micro-Box Saving (EUR)]
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000010
+
+	measure 'BOX_200 Packing Hours Saved / Yr' = DIVIDE([Annual Micro-Packages] * 12, 3600, 0)
+		formatString: #,0.0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000011
+
+	measure 'BOX_200 Packing Labor Savings / Yr (€)' = [BOX_200 Packing Hours Saved / Yr] * [Selected Labor Rate (EUR/h)]
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000012
+
+	measure 'BOX_200 Total Savings / Yr (€)' = [BOX_200 Material Savings / Yr (€)] + [BOX_200 Packing Labor Savings / Yr (€)]
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000013
+
+	measure 'Total Annual Hours Saved' = [Re-Slotting Hours Saved / Yr] + [BOX_200 Packing Hours Saved / Yr]
+		formatString: #,0.0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000014
+
+	measure 'Est. Annual Savings (€)' = [Re-Slotting Savings / Yr (€)] + [BOX_200 Total Savings / Yr (€)]
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000015
+
+	measure 'Initiative Annual Hours' =
+			SWITCH(
+				SELECTEDVALUE('ROI Initiatives'[initiative_id]),
+				1, [Re-Slotting Hours Saved / Yr],
+				2, 0,
+				3, [BOX_200 Packing Hours Saved / Yr],
+				[Total Annual Hours Saved]
+			)
+		formatString: #,0.0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000016
+
+	measure 'Initiative Annual Savings (€)' =
+			SWITCH(
+				SELECTEDVALUE('ROI Initiatives'[initiative_id]),
+				1, [Re-Slotting Savings / Yr (€)],
+				2, [BOX_200 Material Savings / Yr (€)],
+				3, [BOX_200 Packing Labor Savings / Yr (€)],
+				[Est. Annual Savings (€)]
+			)
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000017
+
+	measure 'Initiative 3-Year Impact (€)' = [Initiative Annual Savings (€)] * 3
+		formatString: €#,0
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000018
+
+	measure 'ROI 3-Year Total Label' = "3-Year Projected Impact: " & FORMAT([Est. Annual Savings (€)] * 3, "€#,0")
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000019
+
+	measure 'ROI Shifts Freed Label' = FORMAT(DIVIDE([Total Annual Hours Saved], 8, 0), "#,0") & " shifts  |  " & FORMAT(DIVIDE([Total Annual Hours Saved], 1760, 0), "0.00") & " FTE / yr"
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000020
+
+	measure 'ROI Re-Slotting Detail Label' = FORMAT([Annual Misplaced A-Picks] * [Selected Re-Slotting Coverage], "#,0") & " relocated picks / yr  |  " & FORMAT([Re-Slotting Hours Saved / Yr], "#,0.0") & " h"
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000021
+
+	measure 'ROI Micro-Box Detail Label' = FORMAT([Annual Micro-Packages], "#,0") & " pkgs / yr <= 0.5 kg (42.9%)"
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000022
+
+	measure 'Implementation CapEx Display' = "~€0"
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000023
+
+	measure 'Implementation CapEx Label' = "Passive re-slotting on replenishment"
+		displayFolder: 11 Business Impact & ROI
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-810000000024
 
 	column Placeholder
 		dataType: int64

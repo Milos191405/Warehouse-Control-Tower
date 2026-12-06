@@ -296,3 +296,4 @@ table 'gold fact_slotting_slots'
 				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
+

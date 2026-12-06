@@ -344,27 +344,6 @@
                   "Value": "'Center'"
                 }
               }
-            },
-            "alignmentHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            },
-            "applyToValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "applyToTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           },
           "selector": {
@@ -377,27 +356,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Center'"
-                }
-              }
-            },
-            "alignmentHeader": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
-            },
-            "applyToValues": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "applyToTotal": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

@@ -1,0 +1,14 @@
+table 'Micro-Box Saving'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000007
+
+	column 'Micro-Box Saving (EUR)'
+		dataType: double
+		formatString: €0.00
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000008
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Micro-Box Saving' = calculated
+		mode: import
+		source = GENERATESERIES(0.20, 0.65, 0.15)
+

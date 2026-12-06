@@ -1,8 +1,8 @@
 # Power BI Control Tower (`powerbi/`)
 
-Design system, semantic model (TMDL), and **9-page Power BI Project (PBIP / PBIR)** for the **Warehouse Control Tower**, connected to the PostgreSQL `gold` Star Schema.
+Design system, semantic model (TMDL), and **10-page Power BI Project (PBIP / PBIR)** for the **Warehouse Control Tower**, connected to the PostgreSQL `gold` Star Schema.
 
-> **Live Browser Showcase:** [**warehouse-control-tower-showcase.vercel.app**](https://warehouse-control-tower-showcase.vercel.app/) — Interactive Next.js presentation of all 9 Control Tower pages for instant preview without Power BI Desktop.
+> **Live Browser Showcase:** [**warehouse-control-tower-showcase.vercel.app**](https://warehouse-control-tower-showcase.vercel.app/) — Interactive Next.js presentation of all 10 Control Tower pages for instant preview without Power BI Desktop.
 
 ## Design Standard
 
@@ -10,9 +10,9 @@ Design system, semantic model (TMDL), and **9-page Power BI Project (PBIP / PBIR
 - **Semantic Color Coding:** Emerald `#10B981` (active / on-time / compliant), Cyan `#38BDF8` (volume / Hall 1), Amber `#F59E0B` (warnings / averages / at-risk / due soon), Coral `#EF4444` (late / overdue / bottleneck), Neutral Gray `#64748B` (`UNKNOWN` categories retained for 100% total reconciliation).
 - **Embedded 2D Floor Plan:** `warehouse_floor_plan_clean.png` (`1920×1080`, `16:9`, coordinate space `X: 0..100`, `Y: 0..62`) is permanently registered under `RegisteredResources` for zero-setup rendering on Page 07.
 
-## Semantic Model (Gold Star Schema + 90+ DAX Measures)
+## Semantic Model (Gold Star Schema + 115+ DAX Measures)
 
-Connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`) loading all 12 `gold.*` tables plus 2 What-If parameter tables (`Pack Speed Improvement`, `Transit Reduction Hours`) and a dedicated `_Measures` table organized into 10 display folders:
+Connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`) loading all 12 `gold.*` tables plus 7 What-If / scenario parameter tables (`Pack Speed Improvement`, `Transit Reduction Hours`, `Site Annual Volume`, `Re-Slotting Coverage`, `Pick Time Saved`, `Labor Rate`, `Micro-Box Saving`), `dim_abc`, `ROI Initiatives`, and a dedicated `_Measures` table organized into 11 display folders:
 
 - **Dimensions:** `dim_calendar` *(with `month_start` & `month_short`)*, `dim_customers`, `dim_products`, `dim_locations` *(with `hall_label`)*
 - **Facts:** `fact_orders_fulfillment` *(with `processing_hours`, `packing_hours`, `dispatch_hours`, `delay_hours`, `sla_outcome`)*, `fact_order_items`, `fact_picking` *(with `pick_hour`)*, `fact_inventory_snapshot`, `fact_fire_safety` *(with `hall_label`, `zone_label`)*, `fact_product_abc`, `fact_slotting_slots`, `fact_cross_hall_pick_flows`
@@ -25,7 +25,7 @@ Connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`) l
 - `dim_locations[location_id]` → `fact_picking`, `fact_inventory_snapshot`, `fact_slotting_slots` *(single-direction)*
 - `fact_orders_fulfillment[order_id]` → `fact_order_items[order_id]` *(Active)*; `fact_picking[order_id]` filtered dynamically via `TREATAS` (`Order Pick Trace Qty`)
 
-## 9-Page Control Tower Architecture
+## 10-Page Control Tower Architecture
 
 | Page | Core Analyst Question | Key Visuals & Interactive Features |
 | :--- | :--- | :--- |
@@ -38,6 +38,7 @@ Connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`) l
 | **07 Fire Safety** | *Where is each safety device located, and which are overdue?* | `70%` 2D Facility Floor Plan (embedded `16:9` PNG + transparent Scatter overlay) + `30%` Compliance Panel (`Device Status Distribution` Donut + `Fire Safety Alerts` table with `DataFilter` cross-filtering), dynamic filtered titles, `Reset` button, Selected Device inspection banner |
 | **08 Delay Analysis** | *Where do order delays actually originate?* | 5 KPI cards (`7,391` Late, `6.7%`, `13.1 h` Avg Delay, `3,297` At-Risk, dynamic `Main Bottleneck: Transportation`), `Average Fulfillment Duration — ON-TIME vs LATE` stacked bar, 4-stage `Delay Contribution by Stage` variance cards, `Late Orders Investigation` table with native **Drill-Through** to `06 Order Detail` |
 | **09 Slotting** | *Which fast-movers are misplaced, and what should we relocate next?* | 5 KPI cards (`7,947` A-Class SKUs / `80.0%` picks, `2,719` Misplaced Fast-Movers, `1,580` Slow/Dead in H1 & H3 Prime Slots, `27.81%` Cross-Hall Pick Share), `ABC Pick Velocity Pareto`, `Fast-Mover Slotting Matrix (Slot Tier × ABC Class)`, `Priority Re-Slotting Action List`, `Cross-Hall Pick Flows` & **Future Production Extension** callout |
+| **10 Impact & ROI** | *What hours, FTE capacity, and annual savings can re-slotting and `BOX_200` deliver?* | `Site Annual Volume` switcher (`37K Model | 100K | 200K | 300K / yr`), 5 KPI cards (`€46,297 / yr`, `816.6 h / 0.46 FTE`, `Re-Slotting €22,674`, `BOX_200 €23,623`, `~€0 CapEx`), 4 live What-If slicers, `Annual Savings Breakdown` bar chart & `Executive Initiative Roadmap` table |
 
 ## Future Production Extension (Power Apps & Power Automate)
 

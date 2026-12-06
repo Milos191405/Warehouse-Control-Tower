@@ -12,6 +12,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_abc"
+                    }
+                  },
+                  "Property": "abc_class"
+                }
+              },
+              "queryRef": "dim_abc.abc_class",
+              "nativeQueryRef": "ABC Class",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -29,25 +48,6 @@
               "nativeQueryRef": "Slot Tier",
               "active": true,
               "displayName": "Slot Tier"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_abc"
-                    }
-                  },
-                  "Property": "abc_class"
-                }
-              },
-              "queryRef": "dim_abc.abc_class",
-              "nativeQueryRef": "ABC Class",
-              "active": true
             }
           ]
         },
@@ -451,13 +451,6 @@
         {
           "properties": {
             "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            },
-            "alignmentHeader": {
               "expr": {
                 "Literal": {
                   "Value": "'Right'"

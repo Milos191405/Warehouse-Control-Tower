@@ -1,0 +1,14 @@
+table 'Pick Time Saved'
+	lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000003
+
+	column 'Pick Time Saved (s)'
+		dataType: int64
+		formatString: 0\s
+		lineageTag: 9c1a2e40-7b11-4f8a-91d2-800000000004
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Pick Time Saved' = calculated
+		mode: import
+		source = GENERATESERIES(30, 90, 15)
+

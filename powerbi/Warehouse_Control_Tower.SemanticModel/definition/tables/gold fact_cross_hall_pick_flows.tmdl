@@ -133,3 +133,4 @@ table 'gold fact_cross_hall_pick_flows'
 				  #"Navigation 1"
 
 	annotation PBI_ResultType = Table
+
