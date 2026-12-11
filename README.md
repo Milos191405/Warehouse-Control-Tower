@@ -1,5 +1,7 @@
 # Warehouse Control Tower
 
+[![CI](https://github.com/Milos191405/Warehouse-Control-Tower/actions/workflows/ci.yml/badge.svg)](https://github.com/Milos191405/Warehouse-Control-Tower/actions/workflows/ci.yml)
+
 End-to-end data engineering and analytics platform simulating a three-hall industrial distribution center in Germany—progressing from deterministic Python simulation to a layered PostgreSQL data warehouse (`Bronze -> Silver -> Gold`) and a **10-page executive Power BI Control Tower** (PBIP / PBIR / TMDL).
 
 > **Live Interactive Showcase:** [**warehouse-control-tower-showcase.vercel.app**](https://warehouse-control-tower-showcase.vercel.app/)  
@@ -21,6 +23,7 @@ flowchart LR
 - **Validated Dataset (2024–2026):** `110,000` orders, `259,425` order lines, `261,053` picking tasks (`100%` barcode scan compliance, `0` hourly capacity violations), `110,000` packing & shipping records (**93.3% On-Time Delivery** vs. `94.0%` SLA target), and `16,926` opening inventory positions (`1,787,348` units across `13,592` active SKUs).
 - **Realistic Data Quality Engineering:** `4,645` duplicate rows, `15,813` missing non-key values, `106,475` whitespace issues, and `11,116` casing anomalies injected in Bronze and cleanly resolved in Silver.
 - **Gold Star Schema:** 4 dimensions (`dim_calendar`, `dim_customers`, `dim_products`, `dim_locations`) + 8 fact tables (`fact_orders_fulfillment`, `fact_order_items`, `fact_picking`, `fact_inventory_snapshot`, `fact_fire_safety`, `fact_product_abc`, `fact_slotting_slots`, `fact_cross_hall_pick_flows`).
+- **Automated Testing & CI:** Fixture-based `pytest` unit test suite protecting core simulation invariants (hall capacity queue, Bronze DQ injection, and pipeline validation rules), run automatically with `ruff` lint checks via **GitHub Actions CI** on every push and pull request.
 - **Key Analytical Discoveries:**
   - Root-cause analysis across `7,391` late orders proves **Transportation** is the dominant bottleneck (**+22.7 h / +46.0% slower** on late orders: `72.1 h` vs. `49.4 h`), with **Packing Duration** as a secondary factor (**+0.20 h / +40.1%**).
   - Slotting & pick-flow analysis reveals **27.81% Cross-Hall Pick Share** (`72,610` picks outside the order's packing hall), **2,719 misplaced A-class fast-mover slots** (`2,295` Cross-Hall + `424` High Rack), and **1,580 slow/dead slots** occupying H1 & H3 Golden Zones ready to be reclaimed.
@@ -67,6 +70,13 @@ powershell -ExecutionPolicy Bypass -File .\sql\run_sql_pipeline.ps1
 
 ### 3. Open in Power BI Desktop
 Open `powerbi/Warehouse_Control_Tower.pbip` in Power BI Desktop (with *Store reports using enhanced metadata format* enabled in Preview Features) connected to PostgreSQL (`localhost:5432`, database `warehouse_control_tower`).
+
+### 4. Run Automated Tests & Lint
+```bash
+pip install -r requirements-dev.txt
+ruff check --select E9,F63,F7,F82 src tests run_pipeline.py
+pytest
+```
 
 ## Data Source & Disclaimer
 
