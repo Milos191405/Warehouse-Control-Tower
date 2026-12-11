@@ -170,6 +170,7 @@ def validate_inventory(
 def validate_orders(
     orders: list[dict],
     order_items: list[dict],
+    products: list[dict],
 ) -> None:
     require_columns(
         orders,
@@ -207,7 +208,7 @@ def validate_orders(
         "Order Items",
     )
 
-    product_ids = {row["product_id"] for row in products_global}
+    product_ids = {row["product_id"] for row in products}
 
     for order in orders:
         order_datetime = parse_datetime(order["order_datetime"])
@@ -247,6 +248,7 @@ def validate_picking(
     orders: list[dict],
     order_items: list[dict],
     picking: list[dict],
+    inventory: list[dict],
 ) -> None:
     require_columns(
         picking,
@@ -271,7 +273,7 @@ def validate_picking(
 
     order_ids = {row["order_id"] for row in orders}
     item_index = {row["order_item_id"]: row for row in order_items}
-    inventory_index = {row["inventory_id"]: row for row in inventory_global}
+    inventory_index = {row["inventory_id"]: row for row in inventory}
 
     unique_ids(
         picking,
@@ -609,12 +611,6 @@ def main() -> None:
     packing = read_csv(PACKING_FILE)
     shipping = read_csv(SHIPPING_FILE)
 
-    global products_global
-    global inventory_global
-
-    products_global = products
-    inventory_global = inventory
-
     print("Datasets loaded.")
     print()
 
@@ -638,6 +634,7 @@ def main() -> None:
     validate_orders(
         orders,
         order_items,
+        products,
     )
     print("Orders validation passed.")
 
@@ -646,6 +643,7 @@ def main() -> None:
         orders,
         order_items,
         picking,
+        inventory,
     )
     print("Picking validation passed.")
 
